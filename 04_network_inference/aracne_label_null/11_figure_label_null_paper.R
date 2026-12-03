@@ -9,7 +9,7 @@
 #      sign flipped for the three similarities so that RIGHT always means
 #      "A7 and A9 more different than random patient splits". Grey dots are
 #      the pseudo pairs on that same scale; the diamond is the real pair.
-#   B-E One panel per metric on its natural scale: stacked dots = pseudo pairs
+#   B-G One panel per metric on its natural scale: stacked dots = pseudo pairs
 #      (one dot per random 65/202 split, stratified by FIGO stage x histology),
 #      line + diamond = real HPV-A7 vs HPV-A9 pair, with the one-sided empirical
 #      P, z and the % difference from the null mean.
@@ -37,14 +37,15 @@ T <- fread(file.path(W, "label_null_test.tsv"))[version == VER & observed_pair =
 B <- T$B[1]
 
 M <- data.table(
-  metric = c("Jaccard", "ARI", "ARI_infomap", "Spearman", "KS"),
-  sim    = c(TRUE, TRUE, TRUE, TRUE, FALSE),
+  metric = c("Jaccard", "ARI", "ARI_infomap", "Spearman", "Spearman_sig", "KS"),
+  sim    = c(TRUE, TRUE, TRUE, TRUE, TRUE, FALSE),
   short  = c("Edge overlap", "Module agreement (Louvain)", "Module agreement (Infomap)",
-             "Hub concordance", "Degree-distribution distance"),
+             "Hub concordance", "Hub concordance, malignant signature", "Degree-distribution distance"),
   xlab   = c("Edge Jaccard index", "Adjusted Rand index, Louvain", "Adjusted Rand index, Infomap",
-             "Degree-sequence Spearman \u03c1", "Kolmogorov\u2013Smirnov D"),
-  tag    = c("B", "C", "D", "E", "F"))
-D <- D[!is.na(ARI_infomap)]
+             "Degree-sequence Spearman \u03c1", "Degree Spearman \u03c1, A7 \u222a A9 signature genes",
+             "Kolmogorov\u2013Smirnov D"),
+  tag    = c("B", "C", "D", "E", "F", "G"))
+D <- D[!is.na(ARI_infomap) & !is.na(Spearman_sig)]
 
 nul <- melt(D[!pair %like% "^real"], id.vars = "pair", measure.vars = M$metric, variable.name = "metric")
 obs <- melt(D[pair == OB], id.vars = "pair", measure.vars = M$metric, variable.name = "metric")
@@ -146,18 +147,19 @@ cap <- sprintf(paste(
   "Null: the 267 tumours are split at random into 65 and 202 within FIGO stage × histology strata, so every pseudo pair has the size",
   "and clinical composition of the real pair and only clade identity is shuffled. One-sided empirical P = (1 + #null pairs at least as",
   "divergent) / (B + 1); floor 1/(B + 1) = %.3f. z = (observed − null mean) / null SD; in A the sign is set so that positive means more",
-  "different than chance for every metric."),
+  "different than chance for every metric. F: degree Spearman restricted to the union of the A7 and A9 malignant signatures",
+  "(%d genes; DEGs A7 vs A9 that are also deregulated against normal tissue)."),
   ifelse(VER == "matched", "edge-matched as in the main analysis (giant component, equal edge count)", "full consolidated edge sets"),
-  1 / (B + 1))
+  1 / (B + 1), D$n_sig[1])
 cap <- paste(strwrap(cap, width = 140), collapse = "\n")
 capg <- ggplot() + annotate("text", x = 0, y = 1, label = cap, hjust = 0, vjust = 1, size = 2.25,
                             family = FONT, colour = "grey30", lineheight = 1.15) +
   scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) + scale_y_continuous(limits = c(0, 1)) + theme_void()
 
 ## panel A is wrapped so its long y labels do not push the B-E grid to the right
-fig <- wrap_elements(full = pA) / leg / wrap_plots(c(pBE, list(plot_spacer())), ncol = 2) / capg +
-  plot_layout(heights = c(1.05, 0.06, 2.55, 0.26))
+fig <- wrap_elements(full = pA) / leg / wrap_plots(pBE, ncol = 2) / capg +
+  plot_layout(heights = c(1.05, 0.06, 2.55, 0.33))
 f <- file.path(W, sprintf("Figure_label_permutation_%s_B%d", VER, B))
-ggsave(paste0(f, ".pdf"), fig, width = 7.2, height = 10.6, device = cairo_pdf)
-ggsave(paste0(f, ".png"), fig, width = 7.2, height = 10.6, dpi = 600, bg = "white")
+ggsave(paste0(f, ".pdf"), fig, width = 7.2, height = 10.9, device = cairo_pdf)
+ggsave(paste0(f, ".png"), fig, width = 7.2, height = 10.9, dpi = 600, bg = "white")
 cat(f, "\n")

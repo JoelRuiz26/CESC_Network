@@ -22,6 +22,9 @@
 #            10 runs, nodes in alphabetical order           (similarity)
 #   ARI_infomap  same with Infomap (map equation), mean of 3 runs (similarity)
 # Per network it also reports modularity Q and number of modules for both methods.
+#   Spearman_sig  degree Spearman restricted to the A7 + A9 malignant signature genes
+#            (union of 09_functional_similarity_degs/results/12_A{7,9}_malignant_signature.tsv,
+#            578 genes), zeros included; also each signature alone   (similarity)
 #   KS D     between the two degree vectors, same universe  (distance)
 # They are also computed on the full, unmatched networks as a sensitivity check.
 #
@@ -49,6 +52,12 @@ NLOUV <- 10L
 NINFO <- 3L   # Infomap ~17 s per network on one core, so 3 runs instead of 10
 GENES <- fread(file.path(W, "all_genes.txt"), header = FALSE)[[1]]
 NG <- length(GENES)
+
+## malignant signatures (DEGs A7 vs A9 that are also tumour vs normal)
+SIGD  <- path.expand("~/CESC_Network/09_functional_similarity_degs/results")
+SIG7  <- unique(fread(file.path(SIGD, "12_A7_malignant_signature.tsv"))$gene)
+SIG9  <- unique(fread(file.path(SIGD, "12_A9_malignant_signature.tsv"))$gene)
+SIGU  <- intersect(union(SIG7, SIG9), GENES); SIG7 <- intersect(SIG7, GENES); SIG9 <- intersect(SIG9, GENES)
 
 read_el <- function(f) fread(f, sep = "\t", header = TRUE, select = 1:3, col.names = c("a", "b", "mi"))
 
@@ -116,6 +125,13 @@ infomap_metrics <- function(g7, g9) {
              nmod_infomap_A7 = length(sizes(i7)), nmod_infomap_A9 = length(sizes(i9)))
 }
 
+## degree Spearman on the signature genes only (degree 0 if the gene is not in the network)
+sig_metrics <- function(g7, g9) {
+  deg <- function(g, s) { d <- setNames(integer(length(s)), s); dd <- degree(g); k <- intersect(names(dd), s); d[k] <- dd[k]; d }
+  sp <- function(s) cor(deg(g7, s), deg(g9, s), method = "spearman")
+  data.table(Spearman_sig = sp(SIGU), Spearman_sigA7 = sp(SIG7), Spearman_sigA9 = sp(SIG9), n_sig = length(SIGU))
+}
+
 pair_graphs <- function(f7, f9) {
   e7 <- read_el(f7); e9 <- read_el(f9)
   list(matched = match_pair(e7, e9), full = list(A7 = mk_graph(e7), A9 = mk_graph(e9)))
@@ -124,11 +140,13 @@ pair_graphs <- function(f7, f9) {
 ## ---- pairs: real + every finished pseudo pair (cached) ----
 cache_f <- file.path(OUT, "pair_metrics.tsv")
 info_f  <- file.path(OUT, "pair_infomap.tsv")
+sig_f   <- file.path(OUT, "pair_signature.tsv")
 done  <- if (file.exists(cache_f)) fread(cache_f)$pair else character()
 donei <- if (file.exists(info_f))  fread(info_f)$pair  else character()
+dones <- if (file.exists(sig_f))   fread(sig_f)$pair   else character()
 for (id in c("real", "real_samerule", sprintf("p%03d", 1:100))) {
-  need_m <- !id %in% done; need_i <- !id %in% donei
-  if (!need_m && !need_i) next
+  need_m <- !id %in% done; need_i <- !id %in% donei; need_s <- !id %in% dones
+  if (!need_m && !need_i && !need_s) next
   if (id == "real") {
     f7 <- file.path(REAL, "A7", "network_A7_AP_sort_unique.txt")
     f9 <- file.path(REAL, "A9", "network_A9_AP_sort_unique.txt")
@@ -149,15 +167,22 @@ for (id in c("real", "real_samerule", sprintf("p%03d", 1:100))) {
                cbind(pair = id, version = "full",    infomap_metrics(G$full$A7, G$full$A9)))
     fwrite(r, info_f, sep = "\t", append = file.exists(info_f))
   }
+  if (need_s) {
+    r <- rbind(cbind(pair = id, version = "matched", sig_metrics(G$matched$A7, G$matched$A9)),
+               cbind(pair = id, version = "full",    sig_metrics(G$full$A7, G$full$A9)))
+    fwrite(r, sig_f, sep = "\t", append = file.exists(sig_f))
+  }
   log_msg("%s listo (%.0f s)", id, as.numeric(difftime(Sys.time(), t0, units = "secs")))
 }
 
 ## ---- test ----
 D <- merge(fread(cache_f), fread(info_f), by = c("pair", "version"), all.x = TRUE)
+D <- merge(D, fread(sig_f), by = c("pair", "version"), all.x = TRUE)
 fwrite(D, file.path(OUT, "pair_metrics_all.tsv"), sep = "\t")   # complete per-pair topology table
-D <- D[!is.na(ARI_infomap)]                                     # test only on pairs with every metric
+D <- D[!is.na(ARI_infomap) & !is.na(Spearman_sig)]                                     # test only on pairs with every metric
 if (D[!pair %like% "^real", uniqueN(pair)] < 2) { log_msg("menos de 2 pares falsos listos; sin prueba todavía"); quit(save = "no") }
-dirn <- c(Jaccard = "sim", Spearman = "sim", ARI = "sim", ARI_infomap = "sim", KS = "dist")
+dirn <- c(Jaccard = "sim", Spearman = "sim", ARI = "sim", ARI_infomap = "sim", KS = "dist",
+          Spearman_sig = "sim", Spearman_sigA7 = "sim", Spearman_sigA9 = "sim")
 res <- rbindlist(lapply(c("real", "real_samerule"), function(ob) rbindlist(lapply(c("matched", "full"), function(v) rbindlist(lapply(names(dirn), function(m) {
   obs <- D[pair == ob & version == v][[m]]
   nul <- D[!pair %like% "^real" & version == v][[m]]
