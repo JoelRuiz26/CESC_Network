@@ -1,0 +1,2001 @@
+perm,group,level,N,var
+1,A9,Stage I,106,stage
+1,A7,Stage I,35,stage
+1,A9,Stage II,43,stage
+1,A9,Stage III,32,stage
+1,A7,Stage II,17,stage
+1,A7,Stage III,10,stage
+1,A9,(NOT REPORTED),6,stage
+1,A9,Stage IV,15,stage
+1,A7,Stage IV,2,stage
+1,A7,(NOT REPORTED),1,stage
+2,A9,Stage I,106,stage
+2,A9,Stage II,43,stage
+2,A7,Stage I,35,stage
+2,A7,Stage III,10,stage
+2,A9,Stage III,32,stage
+2,A7,Stage II,17,stage
+2,A9,(NOT REPORTED),6,stage
+2,A7,Stage IV,2,stage
+2,A9,Stage IV,15,stage
+2,A7,(NOT REPORTED),1,stage
+3,A9,Stage I,106,stage
+3,A7,Stage I,35,stage
+3,A9,Stage II,43,stage
+3,A9,Stage III,32,stage
+3,A7,Stage III,10,stage
+3,A7,Stage II,17,stage
+3,A9,(NOT REPORTED),6,stage
+3,A9,Stage IV,15,stage
+3,A7,Stage IV,2,stage
+3,A7,(NOT REPORTED),1,stage
+4,A9,Stage I,106,stage
+4,A7,Stage I,35,stage
+4,A9,Stage II,43,stage
+4,A9,Stage III,32,stage
+4,A7,Stage III,10,stage
+4,A7,Stage II,17,stage
+4,A9,(NOT REPORTED),6,stage
+4,A9,Stage IV,15,stage
+4,A7,Stage IV,2,stage
+4,A7,(NOT REPORTED),1,stage
+5,A7,Stage I,35,stage
+5,A9,Stage I,106,stage
+5,A9,Stage II,43,stage
+5,A9,Stage III,32,stage
+5,A7,Stage III,10,stage
+5,A7,Stage II,17,stage
+5,A9,(NOT REPORTED),6,stage
+5,A9,Stage IV,15,stage
+5,A7,Stage IV,2,stage
+5,A7,(NOT REPORTED),1,stage
+6,A9,Stage I,106,stage
+6,A9,Stage II,43,stage
+6,A7,Stage I,35,stage
+6,A7,Stage II,17,stage
+6,A7,Stage III,10,stage
+6,A9,Stage III,32,stage
+6,A9,(NOT REPORTED),6,stage
+6,A9,Stage IV,15,stage
+6,A7,Stage IV,2,stage
+6,A7,(NOT REPORTED),1,stage
+7,A9,Stage I,106,stage
+7,A7,Stage I,35,stage
+7,A9,Stage II,43,stage
+7,A9,Stage III,32,stage
+7,A7,Stage II,17,stage
+7,A7,Stage III,10,stage
+7,A7,(NOT REPORTED),1,stage
+7,A9,Stage IV,15,stage
+7,A9,(NOT REPORTED),6,stage
+7,A7,Stage IV,2,stage
+8,A7,Stage I,35,stage
+8,A9,Stage I,106,stage
+8,A7,Stage II,17,stage
+8,A9,Stage II,43,stage
+8,A9,Stage III,32,stage
+8,A7,Stage III,10,stage
+8,A9,(NOT REPORTED),6,stage
+8,A9,Stage IV,15,stage
+8,A7,Stage IV,2,stage
+8,A7,(NOT REPORTED),1,stage
+9,A9,Stage I,106,stage
+9,A7,Stage I,35,stage
+9,A7,Stage II,17,stage
+9,A9,Stage II,43,stage
+9,A9,Stage III,32,stage
+9,A7,Stage III,10,stage
+9,A9,(NOT REPORTED),6,stage
+9,A9,Stage IV,15,stage
+9,A7,Stage IV,2,stage
+9,A7,(NOT REPORTED),1,stage
+10,A9,Stage I,106,stage
+10,A7,Stage I,35,stage
+10,A9,Stage II,43,stage
+10,A7,Stage II,17,stage
+10,A9,Stage III,32,stage
+10,A7,Stage III,10,stage
+10,A9,(NOT REPORTED),6,stage
+10,A9,Stage IV,15,stage
+10,A7,Stage IV,2,stage
+10,A7,(NOT REPORTED),1,stage
+11,A9,Stage I,106,stage
+11,A9,Stage II,43,stage
+11,A7,Stage I,35,stage
+11,A9,Stage III,32,stage
+11,A7,Stage II,17,stage
+11,A7,(NOT REPORTED),1,stage
+11,A9,Stage IV,15,stage
+11,A7,Stage III,10,stage
+11,A9,(NOT REPORTED),6,stage
+11,A7,Stage IV,2,stage
+12,A9,Stage I,106,stage
+12,A9,Stage II,43,stage
+12,A7,Stage I,35,stage
+12,A7,Stage III,10,stage
+12,A9,Stage III,32,stage
+12,A7,Stage II,17,stage
+12,A9,(NOT REPORTED),6,stage
+12,A9,Stage IV,15,stage
+12,A7,(NOT REPORTED),1,stage
+12,A7,Stage IV,2,stage
+13,A9,Stage I,106,stage
+13,A7,Stage I,35,stage
+13,A9,Stage II,43,stage
+13,A9,Stage III,32,stage
+13,A7,Stage III,10,stage
+13,A7,Stage II,17,stage
+13,A9,(NOT REPORTED),6,stage
+13,A9,Stage IV,15,stage
+13,A7,Stage IV,2,stage
+13,A7,(NOT REPORTED),1,stage
+14,A9,Stage I,106,stage
+14,A7,Stage I,35,stage
+14,A9,Stage II,43,stage
+14,A9,Stage III,32,stage
+14,A7,Stage III,10,stage
+14,A7,Stage II,17,stage
+14,A9,(NOT REPORTED),6,stage
+14,A7,Stage IV,2,stage
+14,A9,Stage IV,15,stage
+14,A7,(NOT REPORTED),1,stage
+15,A9,Stage I,106,stage
+15,A7,Stage I,35,stage
+15,A9,Stage II,43,stage
+15,A9,Stage III,32,stage
+15,A7,Stage II,17,stage
+15,A9,(NOT REPORTED),6,stage
+15,A9,Stage IV,15,stage
+15,A7,Stage IV,2,stage
+15,A7,Stage III,10,stage
+15,A7,(NOT REPORTED),1,stage
+16,A7,Stage I,35,stage
+16,A9,Stage I,106,stage
+16,A9,Stage II,43,stage
+16,A7,Stage III,10,stage
+16,A9,Stage III,32,stage
+16,A7,Stage II,17,stage
+16,A7,(NOT REPORTED),1,stage
+16,A9,Stage IV,15,stage
+16,A7,Stage IV,2,stage
+16,A9,(NOT REPORTED),6,stage
+17,A9,Stage I,106,stage
+17,A9,Stage II,43,stage
+17,A7,Stage I,35,stage
+17,A9,Stage III,32,stage
+17,A7,Stage II,17,stage
+17,A9,(NOT REPORTED),6,stage
+17,A9,Stage IV,15,stage
+17,A7,Stage III,10,stage
+17,A7,Stage IV,2,stage
+17,A7,(NOT REPORTED),1,stage
+18,A9,Stage I,106,stage
+18,A9,Stage II,43,stage
+18,A7,Stage I,35,stage
+18,A9,Stage III,32,stage
+18,A7,Stage II,17,stage
+18,A9,(NOT REPORTED),6,stage
+18,A9,Stage IV,15,stage
+18,A7,Stage III,10,stage
+18,A7,Stage IV,2,stage
+18,A7,(NOT REPORTED),1,stage
+19,A9,Stage I,106,stage
+19,A7,Stage I,35,stage
+19,A9,Stage II,43,stage
+19,A9,Stage III,32,stage
+19,A7,Stage II,17,stage
+19,A7,Stage III,10,stage
+19,A9,(NOT REPORTED),6,stage
+19,A9,Stage IV,15,stage
+19,A7,Stage IV,2,stage
+19,A7,(NOT REPORTED),1,stage
+20,A9,Stage I,106,stage
+20,A7,Stage I,35,stage
+20,A7,Stage II,17,stage
+20,A9,Stage II,43,stage
+20,A9,Stage III,32,stage
+20,A7,Stage III,10,stage
+20,A9,(NOT REPORTED),6,stage
+20,A9,Stage IV,15,stage
+20,A7,Stage IV,2,stage
+20,A7,(NOT REPORTED),1,stage
+21,A9,Stage I,106,stage
+21,A9,Stage II,43,stage
+21,A7,Stage III,10,stage
+21,A7,Stage I,35,stage
+21,A9,Stage III,32,stage
+21,A7,Stage II,17,stage
+21,A7,(NOT REPORTED),1,stage
+21,A9,Stage IV,15,stage
+21,A9,(NOT REPORTED),6,stage
+21,A7,Stage IV,2,stage
+22,A9,Stage I,106,stage
+22,A7,Stage I,35,stage
+22,A7,Stage II,17,stage
+22,A9,Stage III,32,stage
+22,A9,Stage II,43,stage
+22,A7,Stage III,10,stage
+22,A9,(NOT REPORTED),6,stage
+22,A9,Stage IV,15,stage
+22,A7,Stage IV,2,stage
+22,A7,(NOT REPORTED),1,stage
+23,A9,Stage I,106,stage
+23,A7,Stage II,17,stage
+23,A7,Stage I,35,stage
+23,A7,Stage III,10,stage
+23,A9,Stage III,32,stage
+23,A9,Stage II,43,stage
+23,A9,(NOT REPORTED),6,stage
+23,A9,Stage IV,15,stage
+23,A7,Stage IV,2,stage
+23,A7,(NOT REPORTED),1,stage
+24,A9,Stage I,106,stage
+24,A9,Stage II,43,stage
+24,A7,Stage I,35,stage
+24,A7,Stage III,10,stage
+24,A9,Stage III,32,stage
+24,A7,Stage II,17,stage
+24,A7,(NOT REPORTED),1,stage
+24,A9,Stage IV,15,stage
+24,A9,(NOT REPORTED),6,stage
+24,A7,Stage IV,2,stage
+25,A9,Stage I,106,stage
+25,A7,Stage I,35,stage
+25,A7,Stage II,17,stage
+25,A9,Stage II,43,stage
+25,A9,Stage III,32,stage
+25,A7,Stage III,10,stage
+25,A9,(NOT REPORTED),6,stage
+25,A9,Stage IV,15,stage
+25,A7,Stage IV,2,stage
+25,A7,(NOT REPORTED),1,stage
+26,A9,Stage I,106,stage
+26,A7,Stage I,35,stage
+26,A7,Stage II,17,stage
+26,A7,Stage III,10,stage
+26,A9,Stage III,32,stage
+26,A9,Stage II,43,stage
+26,A7,(NOT REPORTED),1,stage
+26,A9,Stage IV,15,stage
+26,A7,Stage IV,2,stage
+26,A9,(NOT REPORTED),6,stage
+27,A7,Stage I,35,stage
+27,A9,Stage I,106,stage
+27,A9,Stage II,43,stage
+27,A9,Stage III,32,stage
+27,A7,Stage II,17,stage
+27,A7,Stage III,10,stage
+27,A9,(NOT REPORTED),6,stage
+27,A9,Stage IV,15,stage
+27,A7,Stage IV,2,stage
+27,A7,(NOT REPORTED),1,stage
+28,A7,Stage I,35,stage
+28,A9,Stage I,106,stage
+28,A9,Stage II,43,stage
+28,A9,Stage III,32,stage
+28,A7,Stage II,17,stage
+28,A9,(NOT REPORTED),6,stage
+28,A9,Stage IV,15,stage
+28,A7,Stage III,10,stage
+28,A7,Stage IV,2,stage
+28,A7,(NOT REPORTED),1,stage
+29,A7,Stage I,35,stage
+29,A9,Stage I,106,stage
+29,A9,Stage II,43,stage
+29,A9,Stage III,32,stage
+29,A7,Stage II,17,stage
+29,A7,Stage III,10,stage
+29,A9,(NOT REPORTED),6,stage
+29,A9,Stage IV,15,stage
+29,A7,Stage IV,2,stage
+29,A7,(NOT REPORTED),1,stage
+30,A9,Stage I,106,stage
+30,A7,Stage I,35,stage
+30,A9,Stage II,43,stage
+30,A7,Stage II,17,stage
+30,A7,Stage III,10,stage
+30,A9,Stage III,32,stage
+30,A9,(NOT REPORTED),6,stage
+30,A9,Stage IV,15,stage
+30,A7,Stage IV,2,stage
+30,A7,(NOT REPORTED),1,stage
+31,A9,Stage I,106,stage
+31,A7,Stage I,35,stage
+31,A7,Stage II,17,stage
+31,A9,Stage II,43,stage
+31,A9,Stage III,32,stage
+31,A7,Stage III,10,stage
+31,A9,(NOT REPORTED),6,stage
+31,A9,Stage IV,15,stage
+31,A7,Stage IV,2,stage
+31,A7,(NOT REPORTED),1,stage
+32,A9,Stage I,106,stage
+32,A7,Stage I,35,stage
+32,A7,Stage II,17,stage
+32,A9,Stage II,43,stage
+32,A7,Stage III,10,stage
+32,A9,Stage III,32,stage
+32,A9,(NOT REPORTED),6,stage
+32,A9,Stage IV,15,stage
+32,A7,Stage IV,2,stage
+32,A7,(NOT REPORTED),1,stage
+33,A7,Stage I,35,stage
+33,A9,Stage I,106,stage
+33,A9,Stage II,43,stage
+33,A7,Stage II,17,stage
+33,A9,Stage III,32,stage
+33,A7,Stage III,10,stage
+33,A9,(NOT REPORTED),6,stage
+33,A7,Stage IV,2,stage
+33,A9,Stage IV,15,stage
+33,A7,(NOT REPORTED),1,stage
+34,A7,Stage I,35,stage
+34,A9,Stage I,106,stage
+34,A9,Stage II,43,stage
+34,A7,Stage III,10,stage
+34,A9,Stage III,32,stage
+34,A7,Stage II,17,stage
+34,A9,(NOT REPORTED),6,stage
+34,A9,Stage IV,15,stage
+34,A7,Stage IV,2,stage
+34,A7,(NOT REPORTED),1,stage
+35,A9,Stage I,106,stage
+35,A9,Stage II,43,stage
+35,A7,Stage I,35,stage
+35,A7,Stage II,17,stage
+35,A9,Stage III,32,stage
+35,A9,(NOT REPORTED),6,stage
+35,A7,Stage IV,2,stage
+35,A9,Stage IV,15,stage
+35,A7,Stage III,10,stage
+35,A7,(NOT REPORTED),1,stage
+36,A9,Stage I,106,stage
+36,A9,Stage II,43,stage
+36,A7,Stage I,35,stage
+36,A9,Stage III,32,stage
+36,A7,Stage II,17,stage
+36,A9,(NOT REPORTED),6,stage
+36,A9,Stage IV,15,stage
+36,A7,Stage III,10,stage
+36,A7,Stage IV,2,stage
+36,A7,(NOT REPORTED),1,stage
+37,A9,Stage I,106,stage
+37,A7,Stage I,35,stage
+37,A9,Stage II,43,stage
+37,A9,Stage III,32,stage
+37,A7,Stage II,17,stage
+37,A7,Stage III,10,stage
+37,A9,(NOT REPORTED),6,stage
+37,A9,Stage IV,15,stage
+37,A7,Stage IV,2,stage
+37,A7,(NOT REPORTED),1,stage
+38,A9,Stage I,106,stage
+38,A7,Stage I,35,stage
+38,A7,Stage II,17,stage
+38,A9,Stage III,32,stage
+38,A9,Stage II,43,stage
+38,A7,Stage III,10,stage
+38,A9,(NOT REPORTED),6,stage
+38,A9,Stage IV,15,stage
+38,A7,(NOT REPORTED),1,stage
+38,A7,Stage IV,2,stage
+39,A7,Stage I,35,stage
+39,A9,Stage I,106,stage
+39,A7,Stage II,17,stage
+39,A9,Stage II,43,stage
+39,A9,Stage III,32,stage
+39,A7,Stage III,10,stage
+39,A9,(NOT REPORTED),6,stage
+39,A7,Stage IV,2,stage
+39,A9,Stage IV,15,stage
+39,A7,(NOT REPORTED),1,stage
+40,A7,Stage I,35,stage
+40,A9,Stage I,106,stage
+40,A9,Stage II,43,stage
+40,A9,Stage III,32,stage
+40,A7,Stage II,17,stage
+40,A7,Stage III,10,stage
+40,A9,(NOT REPORTED),6,stage
+40,A9,Stage IV,15,stage
+40,A7,Stage IV,2,stage
+40,A7,(NOT REPORTED),1,stage
+41,A9,Stage I,106,stage
+41,A7,Stage II,17,stage
+41,A7,Stage I,35,stage
+41,A9,Stage III,32,stage
+41,A9,Stage II,43,stage
+41,A7,Stage III,10,stage
+41,A7,(NOT REPORTED),1,stage
+41,A9,Stage IV,15,stage
+41,A7,Stage IV,2,stage
+41,A9,(NOT REPORTED),6,stage
+42,A9,Stage I,106,stage
+42,A9,Stage II,43,stage
+42,A9,Stage III,32,stage
+42,A7,Stage I,35,stage
+42,A7,Stage III,10,stage
+42,A9,(NOT REPORTED),6,stage
+42,A9,Stage IV,15,stage
+42,A7,Stage II,17,stage
+42,A7,Stage IV,2,stage
+42,A7,(NOT REPORTED),1,stage
+43,A9,Stage I,106,stage
+43,A9,Stage II,43,stage
+43,A7,Stage II,17,stage
+43,A7,Stage III,10,stage
+43,A9,Stage III,32,stage
+43,A7,Stage I,35,stage
+43,A7,(NOT REPORTED),1,stage
+43,A9,Stage IV,15,stage
+43,A9,(NOT REPORTED),6,stage
+43,A7,Stage IV,2,stage
+44,A9,Stage I,106,stage
+44,A7,Stage I,35,stage
+44,A9,Stage II,43,stage
+44,A7,Stage III,10,stage
+44,A9,Stage III,32,stage
+44,A7,Stage II,17,stage
+44,A7,(NOT REPORTED),1,stage
+44,A9,Stage IV,15,stage
+44,A9,(NOT REPORTED),6,stage
+44,A7,Stage IV,2,stage
+45,A7,Stage I,35,stage
+45,A9,Stage I,106,stage
+45,A9,Stage II,43,stage
+45,A9,Stage III,32,stage
+45,A7,Stage II,17,stage
+45,A7,Stage III,10,stage
+45,A9,(NOT REPORTED),6,stage
+45,A9,Stage IV,15,stage
+45,A7,Stage IV,2,stage
+45,A7,(NOT REPORTED),1,stage
+46,A9,Stage I,106,stage
+46,A7,Stage I,35,stage
+46,A9,Stage II,43,stage
+46,A9,Stage III,32,stage
+46,A7,Stage III,10,stage
+46,A7,Stage II,17,stage
+46,A9,(NOT REPORTED),6,stage
+46,A9,Stage IV,15,stage
+46,A7,(NOT REPORTED),1,stage
+46,A7,Stage IV,2,stage
+47,A9,Stage I,106,stage
+47,A9,Stage II,43,stage
+47,A7,Stage I,35,stage
+47,A7,Stage II,17,stage
+47,A9,Stage III,32,stage
+47,A7,Stage III,10,stage
+47,A9,(NOT REPORTED),6,stage
+47,A9,Stage IV,15,stage
+47,A7,(NOT REPORTED),1,stage
+47,A7,Stage IV,2,stage
+48,A9,Stage I,106,stage
+48,A7,Stage I,35,stage
+48,A9,Stage II,43,stage
+48,A7,Stage III,10,stage
+48,A9,Stage III,32,stage
+48,A7,Stage II,17,stage
+48,A9,(NOT REPORTED),6,stage
+48,A9,Stage IV,15,stage
+48,A7,Stage IV,2,stage
+48,A7,(NOT REPORTED),1,stage
+49,A9,Stage I,106,stage
+49,A7,Stage II,17,stage
+49,A7,Stage I,35,stage
+49,A9,Stage II,43,stage
+49,A9,Stage III,32,stage
+49,A7,Stage III,10,stage
+49,A9,(NOT REPORTED),6,stage
+49,A9,Stage IV,15,stage
+49,A7,(NOT REPORTED),1,stage
+49,A7,Stage IV,2,stage
+50,A9,Stage I,106,stage
+50,A9,Stage II,43,stage
+50,A7,Stage I,35,stage
+50,A9,Stage III,32,stage
+50,A7,Stage II,17,stage
+50,A7,Stage III,10,stage
+50,A9,(NOT REPORTED),6,stage
+50,A9,Stage IV,15,stage
+50,A7,(NOT REPORTED),1,stage
+50,A7,Stage IV,2,stage
+51,A9,Stage I,106,stage
+51,A7,Stage I,35,stage
+51,A7,Stage II,17,stage
+51,A9,Stage II,43,stage
+51,A9,Stage III,32,stage
+51,A7,Stage III,10,stage
+51,A9,(NOT REPORTED),6,stage
+51,A9,Stage IV,15,stage
+51,A7,Stage IV,2,stage
+51,A7,(NOT REPORTED),1,stage
+52,A9,Stage I,106,stage
+52,A7,Stage I,35,stage
+52,A9,Stage II,43,stage
+52,A7,Stage III,10,stage
+52,A9,Stage III,32,stage
+52,A7,Stage II,17,stage
+52,A9,(NOT REPORTED),6,stage
+52,A9,Stage IV,15,stage
+52,A7,Stage IV,2,stage
+52,A7,(NOT REPORTED),1,stage
+53,A9,Stage I,106,stage
+53,A7,Stage I,35,stage
+53,A7,Stage II,17,stage
+53,A9,Stage II,43,stage
+53,A9,Stage III,32,stage
+53,A7,Stage III,10,stage
+53,A9,(NOT REPORTED),6,stage
+53,A9,Stage IV,15,stage
+53,A7,Stage IV,2,stage
+53,A7,(NOT REPORTED),1,stage
+54,A9,Stage I,106,stage
+54,A9,Stage II,43,stage
+54,A7,Stage I,35,stage
+54,A9,Stage III,32,stage
+54,A7,Stage II,17,stage
+54,A7,Stage III,10,stage
+54,A9,(NOT REPORTED),6,stage
+54,A9,Stage IV,15,stage
+54,A7,Stage IV,2,stage
+54,A7,(NOT REPORTED),1,stage
+55,A9,Stage I,106,stage
+55,A7,Stage I,35,stage
+55,A9,Stage II,43,stage
+55,A7,Stage III,10,stage
+55,A9,Stage III,32,stage
+55,A7,Stage II,17,stage
+55,A9,(NOT REPORTED),6,stage
+55,A9,Stage IV,15,stage
+55,A7,Stage IV,2,stage
+55,A7,(NOT REPORTED),1,stage
+56,A9,Stage I,106,stage
+56,A7,Stage I,35,stage
+56,A7,Stage II,17,stage
+56,A9,Stage II,43,stage
+56,A9,Stage III,32,stage
+56,A7,Stage III,10,stage
+56,A9,(NOT REPORTED),6,stage
+56,A9,Stage IV,15,stage
+56,A7,Stage IV,2,stage
+56,A7,(NOT REPORTED),1,stage
+57,A9,Stage I,106,stage
+57,A7,Stage I,35,stage
+57,A9,Stage II,43,stage
+57,A7,Stage II,17,stage
+57,A7,Stage III,10,stage
+57,A9,Stage III,32,stage
+57,A9,(NOT REPORTED),6,stage
+57,A9,Stage IV,15,stage
+57,A7,Stage IV,2,stage
+57,A7,(NOT REPORTED),1,stage
+58,A9,Stage I,106,stage
+58,A7,Stage I,35,stage
+58,A7,Stage II,17,stage
+58,A9,Stage II,43,stage
+58,A9,Stage III,32,stage
+58,A7,Stage III,10,stage
+58,A9,(NOT REPORTED),6,stage
+58,A9,Stage IV,15,stage
+58,A7,Stage IV,2,stage
+58,A7,(NOT REPORTED),1,stage
+59,A7,Stage I,35,stage
+59,A9,Stage I,106,stage
+59,A9,Stage II,43,stage
+59,A9,Stage III,32,stage
+59,A7,Stage II,17,stage
+59,A7,Stage III,10,stage
+59,A9,(NOT REPORTED),6,stage
+59,A9,Stage IV,15,stage
+59,A7,Stage IV,2,stage
+59,A7,(NOT REPORTED),1,stage
+60,A9,Stage I,106,stage
+60,A7,Stage II,17,stage
+60,A7,Stage I,35,stage
+60,A9,Stage III,32,stage
+60,A9,Stage II,43,stage
+60,A7,Stage III,10,stage
+60,A9,(NOT REPORTED),6,stage
+60,A9,Stage IV,15,stage
+60,A7,Stage IV,2,stage
+60,A7,(NOT REPORTED),1,stage
+61,A7,Stage I,35,stage
+61,A9,Stage I,106,stage
+61,A9,Stage II,43,stage
+61,A9,Stage III,32,stage
+61,A7,Stage II,17,stage
+61,A9,(NOT REPORTED),6,stage
+61,A9,Stage IV,15,stage
+61,A7,Stage III,10,stage
+61,A7,(NOT REPORTED),1,stage
+61,A7,Stage IV,2,stage
+62,A9,Stage I,106,stage
+62,A7,Stage I,35,stage
+62,A7,Stage II,17,stage
+62,A9,Stage II,43,stage
+62,A9,Stage III,32,stage
+62,A7,Stage III,10,stage
+62,A9,(NOT REPORTED),6,stage
+62,A9,Stage IV,15,stage
+62,A7,Stage IV,2,stage
+62,A7,(NOT REPORTED),1,stage
+63,A9,Stage I,106,stage
+63,A7,Stage I,35,stage
+63,A9,Stage II,43,stage
+63,A7,Stage II,17,stage
+63,A9,Stage III,32,stage
+63,A7,Stage III,10,stage
+63,A9,(NOT REPORTED),6,stage
+63,A9,Stage IV,15,stage
+63,A7,Stage IV,2,stage
+63,A7,(NOT REPORTED),1,stage
+64,A7,Stage I,35,stage
+64,A9,Stage I,106,stage
+64,A9,Stage II,43,stage
+64,A9,Stage III,32,stage
+64,A7,Stage III,10,stage
+64,A7,Stage II,17,stage
+64,A7,(NOT REPORTED),1,stage
+64,A9,Stage IV,15,stage
+64,A9,(NOT REPORTED),6,stage
+64,A7,Stage IV,2,stage
+65,A9,Stage I,106,stage
+65,A7,Stage I,35,stage
+65,A9,Stage II,43,stage
+65,A9,Stage III,32,stage
+65,A7,Stage III,10,stage
+65,A7,Stage II,17,stage
+65,A9,(NOT REPORTED),6,stage
+65,A9,Stage IV,15,stage
+65,A7,(NOT REPORTED),1,stage
+65,A7,Stage IV,2,stage
+66,A9,Stage I,106,stage
+66,A7,Stage I,35,stage
+66,A9,Stage II,43,stage
+66,A9,Stage III,32,stage
+66,A7,Stage II,17,stage
+66,A9,(NOT REPORTED),6,stage
+66,A9,Stage IV,15,stage
+66,A7,Stage III,10,stage
+66,A7,Stage IV,2,stage
+66,A7,(NOT REPORTED),1,stage
+67,A9,Stage I,106,stage
+67,A7,Stage I,35,stage
+67,A9,Stage II,43,stage
+67,A7,Stage II,17,stage
+67,A9,Stage III,32,stage
+67,A7,Stage III,10,stage
+67,A7,(NOT REPORTED),1,stage
+67,A9,Stage IV,15,stage
+67,A9,(NOT REPORTED),6,stage
+67,A7,Stage IV,2,stage
+68,A7,Stage I,35,stage
+68,A9,Stage I,106,stage
+68,A9,Stage II,43,stage
+68,A7,Stage III,10,stage
+68,A7,Stage II,17,stage
+68,A9,Stage III,32,stage
+68,A9,(NOT REPORTED),6,stage
+68,A9,Stage IV,15,stage
+68,A7,Stage IV,2,stage
+68,A7,(NOT REPORTED),1,stage
+69,A9,Stage I,106,stage
+69,A7,Stage I,35,stage
+69,A9,Stage II,43,stage
+69,A9,Stage III,32,stage
+69,A7,Stage II,17,stage
+69,A7,Stage III,10,stage
+69,A9,(NOT REPORTED),6,stage
+69,A9,Stage IV,15,stage
+69,A7,Stage IV,2,stage
+69,A7,(NOT REPORTED),1,stage
+70,A9,Stage I,106,stage
+70,A9,Stage II,43,stage
+70,A7,Stage I,35,stage
+70,A9,Stage III,32,stage
+70,A7,Stage III,10,stage
+70,A7,Stage II,17,stage
+70,A9,(NOT REPORTED),6,stage
+70,A9,Stage IV,15,stage
+70,A7,Stage IV,2,stage
+70,A7,(NOT REPORTED),1,stage
+71,A7,Stage I,35,stage
+71,A9,Stage I,106,stage
+71,A7,Stage II,17,stage
+71,A9,Stage III,32,stage
+71,A9,Stage II,43,stage
+71,A7,Stage III,10,stage
+71,A9,(NOT REPORTED),6,stage
+71,A9,Stage IV,15,stage
+71,A7,Stage IV,2,stage
+71,A7,(NOT REPORTED),1,stage
+72,A9,Stage I,106,stage
+72,A7,Stage I,35,stage
+72,A9,Stage II,43,stage
+72,A9,Stage III,32,stage
+72,A7,Stage II,17,stage
+72,A9,(NOT REPORTED),6,stage
+72,A9,Stage IV,15,stage
+72,A7,Stage III,10,stage
+72,A7,Stage IV,2,stage
+72,A7,(NOT REPORTED),1,stage
+73,A9,Stage I,106,stage
+73,A7,Stage I,35,stage
+73,A9,Stage II,43,stage
+73,A9,Stage III,32,stage
+73,A7,Stage III,10,stage
+73,A7,Stage II,17,stage
+73,A7,(NOT REPORTED),1,stage
+73,A7,Stage IV,2,stage
+73,A9,Stage IV,15,stage
+73,A9,(NOT REPORTED),6,stage
+74,A9,Stage I,106,stage
+74,A7,Stage I,35,stage
+74,A9,Stage II,43,stage
+74,A9,Stage III,32,stage
+74,A7,Stage II,17,stage
+74,A9,(NOT REPORTED),6,stage
+74,A9,Stage IV,15,stage
+74,A7,Stage III,10,stage
+74,A7,(NOT REPORTED),1,stage
+74,A7,Stage IV,2,stage
+75,A9,Stage I,106,stage
+75,A7,Stage I,35,stage
+75,A7,Stage II,17,stage
+75,A9,Stage II,43,stage
+75,A9,Stage III,32,stage
+75,A7,Stage III,10,stage
+75,A9,(NOT REPORTED),6,stage
+75,A9,Stage IV,15,stage
+75,A7,Stage IV,2,stage
+75,A7,(NOT REPORTED),1,stage
+76,A9,Stage I,106,stage
+76,A7,Stage I,35,stage
+76,A7,Stage II,17,stage
+76,A9,Stage II,43,stage
+76,A9,Stage III,32,stage
+76,A7,Stage III,10,stage
+76,A9,(NOT REPORTED),6,stage
+76,A9,Stage IV,15,stage
+76,A7,(NOT REPORTED),1,stage
+76,A7,Stage IV,2,stage
+77,A9,Stage I,106,stage
+77,A9,Stage II,43,stage
+77,A7,Stage I,35,stage
+77,A9,Stage III,32,stage
+77,A7,Stage III,10,stage
+77,A7,Stage II,17,stage
+77,A9,(NOT REPORTED),6,stage
+77,A9,Stage IV,15,stage
+77,A7,Stage IV,2,stage
+77,A7,(NOT REPORTED),1,stage
+78,A7,Stage I,35,stage
+78,A9,Stage I,106,stage
+78,A7,Stage II,17,stage
+78,A9,Stage II,43,stage
+78,A9,Stage III,32,stage
+78,A7,Stage III,10,stage
+78,A9,(NOT REPORTED),6,stage
+78,A9,Stage IV,15,stage
+78,A7,Stage IV,2,stage
+78,A7,(NOT REPORTED),1,stage
+79,A9,Stage I,106,stage
+79,A7,Stage I,35,stage
+79,A9,Stage II,43,stage
+79,A7,Stage III,10,stage
+79,A9,Stage III,32,stage
+79,A7,Stage II,17,stage
+79,A9,(NOT REPORTED),6,stage
+79,A9,Stage IV,15,stage
+79,A7,Stage IV,2,stage
+79,A7,(NOT REPORTED),1,stage
+80,A7,Stage I,35,stage
+80,A9,Stage I,106,stage
+80,A9,Stage II,43,stage
+80,A9,Stage III,32,stage
+80,A7,Stage II,17,stage
+80,A7,Stage III,10,stage
+80,A9,(NOT REPORTED),6,stage
+80,A9,Stage IV,15,stage
+80,A7,Stage IV,2,stage
+80,A7,(NOT REPORTED),1,stage
+81,A9,Stage I,106,stage
+81,A7,Stage I,35,stage
+81,A9,Stage II,43,stage
+81,A9,Stage III,32,stage
+81,A7,Stage II,17,stage
+81,A7,Stage III,10,stage
+81,A9,(NOT REPORTED),6,stage
+81,A9,Stage IV,15,stage
+81,A7,(NOT REPORTED),1,stage
+81,A7,Stage IV,2,stage
+82,A7,Stage I,35,stage
+82,A9,Stage I,106,stage
+82,A9,Stage II,43,stage
+82,A7,Stage III,10,stage
+82,A7,Stage II,17,stage
+82,A9,Stage III,32,stage
+82,A9,(NOT REPORTED),6,stage
+82,A9,Stage IV,15,stage
+82,A7,Stage IV,2,stage
+82,A7,(NOT REPORTED),1,stage
+83,A9,Stage I,106,stage
+83,A7,Stage I,35,stage
+83,A9,Stage II,43,stage
+83,A7,Stage III,10,stage
+83,A9,Stage III,32,stage
+83,A7,Stage II,17,stage
+83,A7,(NOT REPORTED),1,stage
+83,A9,Stage IV,15,stage
+83,A7,Stage IV,2,stage
+83,A9,(NOT REPORTED),6,stage
+84,A9,Stage I,106,stage
+84,A7,Stage I,35,stage
+84,A9,Stage II,43,stage
+84,A7,Stage III,10,stage
+84,A7,Stage II,17,stage
+84,A9,Stage III,32,stage
+84,A7,(NOT REPORTED),1,stage
+84,A9,Stage IV,15,stage
+84,A9,(NOT REPORTED),6,stage
+84,A7,Stage IV,2,stage
+85,A7,Stage I,35,stage
+85,A9,Stage I,106,stage
+85,A7,Stage II,17,stage
+85,A9,Stage II,43,stage
+85,A9,Stage III,32,stage
+85,A7,Stage III,10,stage
+85,A9,(NOT REPORTED),6,stage
+85,A9,Stage IV,15,stage
+85,A7,(NOT REPORTED),1,stage
+85,A7,Stage IV,2,stage
+86,A7,Stage I,35,stage
+86,A9,Stage I,106,stage
+86,A9,Stage II,43,stage
+86,A9,Stage III,32,stage
+86,A7,Stage II,17,stage
+86,A9,(NOT REPORTED),6,stage
+86,A9,Stage IV,15,stage
+86,A7,Stage IV,2,stage
+86,A7,Stage III,10,stage
+86,A7,(NOT REPORTED),1,stage
+87,A9,Stage I,106,stage
+87,A7,Stage I,35,stage
+87,A7,Stage II,17,stage
+87,A9,Stage II,43,stage
+87,A7,Stage III,10,stage
+87,A9,Stage III,32,stage
+87,A9,(NOT REPORTED),6,stage
+87,A9,Stage IV,15,stage
+87,A7,(NOT REPORTED),1,stage
+87,A7,Stage IV,2,stage
+88,A9,Stage I,106,stage
+88,A7,Stage I,35,stage
+88,A9,Stage II,43,stage
+88,A9,Stage III,32,stage
+88,A7,Stage II,17,stage
+88,A7,Stage III,10,stage
+88,A9,(NOT REPORTED),6,stage
+88,A7,Stage IV,2,stage
+88,A9,Stage IV,15,stage
+88,A7,(NOT REPORTED),1,stage
+89,A7,Stage I,35,stage
+89,A9,Stage I,106,stage
+89,A9,Stage II,43,stage
+89,A9,Stage III,32,stage
+89,A7,Stage III,10,stage
+89,A7,Stage II,17,stage
+89,A7,(NOT REPORTED),1,stage
+89,A9,Stage IV,15,stage
+89,A7,Stage IV,2,stage
+89,A9,(NOT REPORTED),6,stage
+90,A9,Stage I,106,stage
+90,A7,Stage I,35,stage
+90,A9,Stage II,43,stage
+90,A7,Stage III,10,stage
+90,A9,Stage III,32,stage
+90,A7,Stage II,17,stage
+90,A7,(NOT REPORTED),1,stage
+90,A9,Stage IV,15,stage
+90,A9,(NOT REPORTED),6,stage
+90,A7,Stage IV,2,stage
+91,A9,Stage I,106,stage
+91,A7,Stage I,35,stage
+91,A7,Stage II,17,stage
+91,A9,Stage II,43,stage
+91,A7,Stage III,10,stage
+91,A9,Stage III,32,stage
+91,A9,(NOT REPORTED),6,stage
+91,A9,Stage IV,15,stage
+91,A7,(NOT REPORTED),1,stage
+91,A7,Stage IV,2,stage
+92,A9,Stage I,106,stage
+92,A7,Stage I,35,stage
+92,A9,Stage II,43,stage
+92,A7,Stage II,17,stage
+92,A7,Stage III,10,stage
+92,A9,Stage III,32,stage
+92,A9,(NOT REPORTED),6,stage
+92,A9,Stage IV,15,stage
+92,A7,Stage IV,2,stage
+92,A7,(NOT REPORTED),1,stage
+93,A7,Stage I,35,stage
+93,A9,Stage I,106,stage
+93,A9,Stage II,43,stage
+93,A7,Stage II,17,stage
+93,A9,Stage III,32,stage
+93,A7,Stage III,10,stage
+93,A7,(NOT REPORTED),1,stage
+93,A9,Stage IV,15,stage
+93,A9,(NOT REPORTED),6,stage
+93,A7,Stage IV,2,stage
+94,A7,Stage I,35,stage
+94,A9,Stage I,106,stage
+94,A7,Stage II,17,stage
+94,A9,Stage II,43,stage
+94,A7,Stage III,10,stage
+94,A9,Stage III,32,stage
+94,A9,(NOT REPORTED),6,stage
+94,A9,Stage IV,15,stage
+94,A7,Stage IV,2,stage
+94,A7,(NOT REPORTED),1,stage
+95,A9,Stage I,106,stage
+95,A7,Stage I,35,stage
+95,A9,Stage II,43,stage
+95,A7,Stage II,17,stage
+95,A9,Stage III,32,stage
+95,A7,Stage III,10,stage
+95,A9,(NOT REPORTED),6,stage
+95,A9,Stage IV,15,stage
+95,A7,Stage IV,2,stage
+95,A7,(NOT REPORTED),1,stage
+96,A9,Stage I,106,stage
+96,A7,Stage I,35,stage
+96,A7,Stage II,17,stage
+96,A9,Stage III,32,stage
+96,A9,Stage II,43,stage
+96,A7,Stage III,10,stage
+96,A9,(NOT REPORTED),6,stage
+96,A9,Stage IV,15,stage
+96,A7,(NOT REPORTED),1,stage
+96,A7,Stage IV,2,stage
+97,A9,Stage I,106,stage
+97,A7,Stage I,35,stage
+97,A9,Stage II,43,stage
+97,A9,Stage III,32,stage
+97,A7,Stage III,10,stage
+97,A7,Stage II,17,stage
+97,A7,(NOT REPORTED),1,stage
+97,A9,Stage IV,15,stage
+97,A7,Stage IV,2,stage
+97,A9,(NOT REPORTED),6,stage
+98,A9,Stage I,106,stage
+98,A7,Stage I,35,stage
+98,A7,Stage II,17,stage
+98,A9,Stage II,43,stage
+98,A9,Stage III,32,stage
+98,A7,Stage III,10,stage
+98,A9,(NOT REPORTED),6,stage
+98,A9,Stage IV,15,stage
+98,A7,Stage IV,2,stage
+98,A7,(NOT REPORTED),1,stage
+99,A9,Stage I,106,stage
+99,A7,Stage I,35,stage
+99,A7,Stage II,17,stage
+99,A9,Stage II,43,stage
+99,A9,Stage III,32,stage
+99,A7,Stage III,10,stage
+99,A9,(NOT REPORTED),6,stage
+99,A7,Stage IV,2,stage
+99,A9,Stage IV,15,stage
+99,A7,(NOT REPORTED),1,stage
+100,A9,Stage I,106,stage
+100,A9,Stage II,43,stage
+100,A7,Stage I,35,stage
+100,A9,Stage III,32,stage
+100,A7,Stage III,10,stage
+100,A7,Stage II,17,stage
+100,A9,(NOT REPORTED),6,stage
+100,A9,Stage IV,15,stage
+100,A7,(NOT REPORTED),1,stage
+100,A7,Stage IV,2,stage
+1,A9,Squamous,175,histology
+1,A7,Squamous,53,histology
+1,A9,Adenocarcinoma,26,histology
+1,A7,Adenosquamous,2,histology
+1,A7,Adenocarcinoma,10,histology
+1,A9,Adenosquamous,1,histology
+2,A9,Squamous,175,histology
+2,A7,Adenocarcinoma,10,histology
+2,A7,Squamous,53,histology
+2,A9,Adenocarcinoma,26,histology
+2,A7,Adenosquamous,2,histology
+2,A9,Adenosquamous,1,histology
+3,A9,Squamous,175,histology
+3,A7,Squamous,53,histology
+3,A9,Adenocarcinoma,26,histology
+3,A9,Adenosquamous,1,histology
+3,A7,Adenosquamous,2,histology
+3,A7,Adenocarcinoma,10,histology
+4,A9,Squamous,175,histology
+4,A7,Squamous,53,histology
+4,A9,Adenocarcinoma,26,histology
+4,A7,Adenocarcinoma,10,histology
+4,A7,Adenosquamous,2,histology
+4,A9,Adenosquamous,1,histology
+5,A7,Squamous,53,histology
+5,A9,Squamous,175,histology
+5,A9,Adenocarcinoma,26,histology
+5,A7,Adenocarcinoma,10,histology
+5,A7,Adenosquamous,2,histology
+5,A9,Adenosquamous,1,histology
+6,A9,Squamous,175,histology
+6,A9,Adenocarcinoma,26,histology
+6,A7,Adenocarcinoma,10,histology
+6,A7,Squamous,53,histology
+6,A7,Adenosquamous,2,histology
+6,A9,Adenosquamous,1,histology
+7,A9,Squamous,175,histology
+7,A7,Squamous,53,histology
+7,A9,Adenocarcinoma,26,histology
+7,A7,Adenosquamous,2,histology
+7,A7,Adenocarcinoma,10,histology
+7,A9,Adenosquamous,1,histology
+8,A7,Squamous,53,histology
+8,A9,Squamous,175,histology
+8,A9,Adenocarcinoma,26,histology
+8,A7,Adenocarcinoma,10,histology
+8,A7,Adenosquamous,2,histology
+8,A9,Adenosquamous,1,histology
+9,A9,Squamous,175,histology
+9,A7,Squamous,53,histology
+9,A9,Adenocarcinoma,26,histology
+9,A7,Adenocarcinoma,10,histology
+9,A7,Adenosquamous,2,histology
+9,A9,Adenosquamous,1,histology
+10,A9,Squamous,175,histology
+10,A7,Squamous,53,histology
+10,A9,Adenocarcinoma,26,histology
+10,A7,Adenocarcinoma,10,histology
+10,A7,Adenosquamous,2,histology
+10,A9,Adenosquamous,1,histology
+11,A9,Squamous,175,histology
+11,A7,Adenocarcinoma,10,histology
+11,A7,Squamous,53,histology
+11,A9,Adenocarcinoma,26,histology
+11,A9,Adenosquamous,1,histology
+11,A7,Adenosquamous,2,histology
+12,A9,Squamous,175,histology
+12,A9,Adenocarcinoma,26,histology
+12,A7,Squamous,53,histology
+12,A7,Adenosquamous,2,histology
+12,A7,Adenocarcinoma,10,histology
+12,A9,Adenosquamous,1,histology
+13,A9,Squamous,175,histology
+13,A7,Squamous,53,histology
+13,A9,Adenocarcinoma,26,histology
+13,A7,Adenocarcinoma,10,histology
+13,A7,Adenosquamous,2,histology
+13,A9,Adenosquamous,1,histology
+14,A9,Squamous,175,histology
+14,A7,Squamous,53,histology
+14,A9,Adenocarcinoma,26,histology
+14,A9,Adenosquamous,1,histology
+14,A7,Adenocarcinoma,10,histology
+14,A7,Adenosquamous,2,histology
+15,A9,Squamous,175,histology
+15,A7,Squamous,53,histology
+15,A9,Adenocarcinoma,26,histology
+15,A7,Adenocarcinoma,10,histology
+15,A9,Adenosquamous,1,histology
+15,A7,Adenosquamous,2,histology
+16,A7,Squamous,53,histology
+16,A9,Squamous,175,histology
+16,A9,Adenocarcinoma,26,histology
+16,A9,Adenosquamous,1,histology
+16,A7,Adenocarcinoma,10,histology
+16,A7,Adenosquamous,2,histology
+17,A9,Squamous,175,histology
+17,A7,Adenocarcinoma,10,histology
+17,A9,Adenocarcinoma,26,histology
+17,A7,Adenosquamous,2,histology
+17,A7,Squamous,53,histology
+17,A9,Adenosquamous,1,histology
+18,A9,Squamous,175,histology
+18,A7,Squamous,53,histology
+18,A9,Adenocarcinoma,26,histology
+18,A7,Adenocarcinoma,10,histology
+18,A7,Adenosquamous,2,histology
+18,A9,Adenosquamous,1,histology
+19,A9,Squamous,175,histology
+19,A7,Squamous,53,histology
+19,A9,Adenocarcinoma,26,histology
+19,A9,Adenosquamous,1,histology
+19,A7,Adenocarcinoma,10,histology
+19,A7,Adenosquamous,2,histology
+20,A9,Squamous,175,histology
+20,A7,Squamous,53,histology
+20,A7,Adenocarcinoma,10,histology
+20,A9,Adenocarcinoma,26,histology
+20,A7,Adenosquamous,2,histology
+20,A9,Adenosquamous,1,histology
+21,A9,Squamous,175,histology
+21,A9,Adenocarcinoma,26,histology
+21,A7,Squamous,53,histology
+21,A7,Adenocarcinoma,10,histology
+21,A7,Adenosquamous,2,histology
+21,A9,Adenosquamous,1,histology
+22,A9,Squamous,175,histology
+22,A7,Squamous,53,histology
+22,A9,Adenocarcinoma,26,histology
+22,A9,Adenosquamous,1,histology
+22,A7,Adenosquamous,2,histology
+22,A7,Adenocarcinoma,10,histology
+23,A9,Squamous,175,histology
+23,A7,Squamous,53,histology
+23,A9,Adenocarcinoma,26,histology
+23,A7,Adenocarcinoma,10,histology
+23,A7,Adenosquamous,2,histology
+23,A9,Adenosquamous,1,histology
+24,A9,Squamous,175,histology
+24,A7,Squamous,53,histology
+24,A9,Adenocarcinoma,26,histology
+24,A7,Adenocarcinoma,10,histology
+24,A7,Adenosquamous,2,histology
+24,A9,Adenosquamous,1,histology
+25,A9,Squamous,175,histology
+25,A7,Squamous,53,histology
+25,A9,Adenocarcinoma,26,histology
+25,A7,Adenocarcinoma,10,histology
+25,A7,Adenosquamous,2,histology
+25,A9,Adenosquamous,1,histology
+26,A9,Squamous,175,histology
+26,A7,Squamous,53,histology
+26,A9,Adenocarcinoma,26,histology
+26,A7,Adenocarcinoma,10,histology
+26,A9,Adenosquamous,1,histology
+26,A7,Adenosquamous,2,histology
+27,A7,Squamous,53,histology
+27,A9,Squamous,175,histology
+27,A9,Adenocarcinoma,26,histology
+27,A7,Adenosquamous,2,histology
+27,A7,Adenocarcinoma,10,histology
+27,A9,Adenosquamous,1,histology
+28,A7,Squamous,53,histology
+28,A9,Squamous,175,histology
+28,A9,Adenocarcinoma,26,histology
+28,A9,Adenosquamous,1,histology
+28,A7,Adenocarcinoma,10,histology
+28,A7,Adenosquamous,2,histology
+29,A7,Squamous,53,histology
+29,A9,Squamous,175,histology
+29,A9,Adenocarcinoma,26,histology
+29,A7,Adenocarcinoma,10,histology
+29,A9,Adenosquamous,1,histology
+29,A7,Adenosquamous,2,histology
+30,A9,Squamous,175,histology
+30,A7,Squamous,53,histology
+30,A9,Adenocarcinoma,26,histology
+30,A7,Adenocarcinoma,10,histology
+30,A9,Adenosquamous,1,histology
+30,A7,Adenosquamous,2,histology
+31,A9,Squamous,175,histology
+31,A7,Squamous,53,histology
+31,A7,Adenocarcinoma,10,histology
+31,A9,Adenocarcinoma,26,histology
+31,A7,Adenosquamous,2,histology
+31,A9,Adenosquamous,1,histology
+32,A9,Squamous,175,histology
+32,A7,Squamous,53,histology
+32,A7,Adenocarcinoma,10,histology
+32,A9,Adenocarcinoma,26,histology
+32,A7,Adenosquamous,2,histology
+32,A9,Adenosquamous,1,histology
+33,A7,Squamous,53,histology
+33,A9,Squamous,175,histology
+33,A7,Adenocarcinoma,10,histology
+33,A9,Adenosquamous,1,histology
+33,A7,Adenosquamous,2,histology
+33,A9,Adenocarcinoma,26,histology
+34,A7,Squamous,53,histology
+34,A9,Squamous,175,histology
+34,A9,Adenocarcinoma,26,histology
+34,A7,Adenocarcinoma,10,histology
+34,A9,Adenosquamous,1,histology
+34,A7,Adenosquamous,2,histology
+35,A9,Squamous,175,histology
+35,A7,Squamous,53,histology
+35,A9,Adenocarcinoma,26,histology
+35,A7,Adenocarcinoma,10,histology
+35,A7,Adenosquamous,2,histology
+35,A9,Adenosquamous,1,histology
+36,A9,Squamous,175,histology
+36,A9,Adenocarcinoma,26,histology
+36,A7,Squamous,53,histology
+36,A7,Adenocarcinoma,10,histology
+36,A9,Adenosquamous,1,histology
+36,A7,Adenosquamous,2,histology
+37,A9,Squamous,175,histology
+37,A7,Squamous,53,histology
+37,A9,Adenocarcinoma,26,histology
+37,A7,Adenocarcinoma,10,histology
+37,A9,Adenosquamous,1,histology
+37,A7,Adenosquamous,2,histology
+38,A9,Squamous,175,histology
+38,A7,Squamous,53,histology
+38,A9,Adenocarcinoma,26,histology
+38,A9,Adenosquamous,1,histology
+38,A7,Adenosquamous,2,histology
+38,A7,Adenocarcinoma,10,histology
+39,A7,Squamous,53,histology
+39,A9,Squamous,175,histology
+39,A7,Adenocarcinoma,10,histology
+39,A9,Adenocarcinoma,26,histology
+39,A7,Adenosquamous,2,histology
+39,A9,Adenosquamous,1,histology
+40,A7,Squamous,53,histology
+40,A9,Squamous,175,histology
+40,A9,Adenocarcinoma,26,histology
+40,A7,Adenosquamous,2,histology
+40,A7,Adenocarcinoma,10,histology
+40,A9,Adenosquamous,1,histology
+41,A9,Squamous,175,histology
+41,A7,Squamous,53,histology
+41,A7,Adenocarcinoma,10,histology
+41,A9,Adenocarcinoma,26,histology
+41,A7,Adenosquamous,2,histology
+41,A9,Adenosquamous,1,histology
+42,A9,Squamous,175,histology
+42,A9,Adenocarcinoma,26,histology
+42,A7,Squamous,53,histology
+42,A9,Adenosquamous,1,histology
+42,A7,Adenosquamous,2,histology
+42,A7,Adenocarcinoma,10,histology
+43,A9,Squamous,175,histology
+43,A9,Adenocarcinoma,26,histology
+43,A7,Squamous,53,histology
+43,A9,Adenosquamous,1,histology
+43,A7,Adenosquamous,2,histology
+43,A7,Adenocarcinoma,10,histology
+44,A9,Squamous,175,histology
+44,A7,Squamous,53,histology
+44,A9,Adenocarcinoma,26,histology
+44,A7,Adenocarcinoma,10,histology
+44,A7,Adenosquamous,2,histology
+44,A9,Adenosquamous,1,histology
+45,A7,Squamous,53,histology
+45,A9,Squamous,175,histology
+45,A7,Adenocarcinoma,10,histology
+45,A9,Adenocarcinoma,26,histology
+45,A7,Adenosquamous,2,histology
+45,A9,Adenosquamous,1,histology
+46,A9,Squamous,175,histology
+46,A7,Squamous,53,histology
+46,A9,Adenocarcinoma,26,histology
+46,A7,Adenocarcinoma,10,histology
+46,A7,Adenosquamous,2,histology
+46,A9,Adenosquamous,1,histology
+47,A9,Squamous,175,histology
+47,A7,Adenocarcinoma,10,histology
+47,A9,Adenocarcinoma,26,histology
+47,A7,Squamous,53,histology
+47,A7,Adenosquamous,2,histology
+47,A9,Adenosquamous,1,histology
+48,A9,Squamous,175,histology
+48,A7,Squamous,53,histology
+48,A9,Adenocarcinoma,26,histology
+48,A7,Adenocarcinoma,10,histology
+48,A7,Adenosquamous,2,histology
+48,A9,Adenosquamous,1,histology
+49,A9,Squamous,175,histology
+49,A7,Squamous,53,histology
+49,A9,Adenocarcinoma,26,histology
+49,A7,Adenosquamous,2,histology
+49,A7,Adenocarcinoma,10,histology
+49,A9,Adenosquamous,1,histology
+50,A9,Squamous,175,histology
+50,A9,Adenocarcinoma,26,histology
+50,A7,Squamous,53,histology
+50,A7,Adenocarcinoma,10,histology
+50,A7,Adenosquamous,2,histology
+50,A9,Adenosquamous,1,histology
+51,A9,Squamous,175,histology
+51,A7,Squamous,53,histology
+51,A9,Adenocarcinoma,26,histology
+51,A9,Adenosquamous,1,histology
+51,A7,Adenocarcinoma,10,histology
+51,A7,Adenosquamous,2,histology
+52,A9,Squamous,175,histology
+52,A7,Squamous,53,histology
+52,A7,Adenocarcinoma,10,histology
+52,A7,Adenosquamous,2,histology
+52,A9,Adenocarcinoma,26,histology
+52,A9,Adenosquamous,1,histology
+53,A9,Squamous,175,histology
+53,A7,Squamous,53,histology
+53,A9,Adenocarcinoma,26,histology
+53,A7,Adenocarcinoma,10,histology
+53,A7,Adenosquamous,2,histology
+53,A9,Adenosquamous,1,histology
+54,A9,Squamous,175,histology
+54,A7,Squamous,53,histology
+54,A9,Adenocarcinoma,26,histology
+54,A7,Adenocarcinoma,10,histology
+54,A9,Adenosquamous,1,histology
+54,A7,Adenosquamous,2,histology
+55,A9,Squamous,175,histology
+55,A7,Squamous,53,histology
+55,A9,Adenocarcinoma,26,histology
+55,A7,Adenosquamous,2,histology
+55,A7,Adenocarcinoma,10,histology
+55,A9,Adenosquamous,1,histology
+56,A9,Squamous,175,histology
+56,A7,Squamous,53,histology
+56,A7,Adenocarcinoma,10,histology
+56,A9,Adenocarcinoma,26,histology
+56,A7,Adenosquamous,2,histology
+56,A9,Adenosquamous,1,histology
+57,A9,Squamous,175,histology
+57,A7,Squamous,53,histology
+57,A7,Adenocarcinoma,10,histology
+57,A9,Adenocarcinoma,26,histology
+57,A9,Adenosquamous,1,histology
+57,A7,Adenosquamous,2,histology
+58,A9,Squamous,175,histology
+58,A7,Squamous,53,histology
+58,A7,Adenocarcinoma,10,histology
+58,A9,Adenocarcinoma,26,histology
+58,A9,Adenosquamous,1,histology
+58,A7,Adenosquamous,2,histology
+59,A7,Squamous,53,histology
+59,A9,Squamous,175,histology
+59,A7,Adenocarcinoma,10,histology
+59,A9,Adenocarcinoma,26,histology
+59,A9,Adenosquamous,1,histology
+59,A7,Adenosquamous,2,histology
+60,A9,Squamous,175,histology
+60,A7,Squamous,53,histology
+60,A7,Adenocarcinoma,10,histology
+60,A9,Adenocarcinoma,26,histology
+60,A9,Adenosquamous,1,histology
+60,A7,Adenosquamous,2,histology
+61,A7,Squamous,53,histology
+61,A9,Squamous,175,histology
+61,A9,Adenocarcinoma,26,histology
+61,A7,Adenosquamous,2,histology
+61,A7,Adenocarcinoma,10,histology
+61,A9,Adenosquamous,1,histology
+62,A9,Squamous,175,histology
+62,A7,Squamous,53,histology
+62,A9,Adenocarcinoma,26,histology
+62,A9,Adenosquamous,1,histology
+62,A7,Adenosquamous,2,histology
+62,A7,Adenocarcinoma,10,histology
+63,A9,Squamous,175,histology
+63,A7,Squamous,53,histology
+63,A9,Adenocarcinoma,26,histology
+63,A7,Adenocarcinoma,10,histology
+63,A9,Adenosquamous,1,histology
+63,A7,Adenosquamous,2,histology
+64,A7,Squamous,53,histology
+64,A9,Squamous,175,histology
+64,A7,Adenocarcinoma,10,histology
+64,A9,Adenocarcinoma,26,histology
+64,A7,Adenosquamous,2,histology
+64,A9,Adenosquamous,1,histology
+65,A9,Squamous,175,histology
+65,A7,Squamous,53,histology
+65,A7,Adenocarcinoma,10,histology
+65,A9,Adenocarcinoma,26,histology
+65,A9,Adenosquamous,1,histology
+65,A7,Adenosquamous,2,histology
+66,A9,Squamous,175,histology
+66,A7,Squamous,53,histology
+66,A9,Adenocarcinoma,26,histology
+66,A7,Adenocarcinoma,10,histology
+66,A7,Adenosquamous,2,histology
+66,A9,Adenosquamous,1,histology
+67,A9,Squamous,175,histology
+67,A7,Squamous,53,histology
+67,A7,Adenocarcinoma,10,histology
+67,A9,Adenocarcinoma,26,histology
+67,A7,Adenosquamous,2,histology
+67,A9,Adenosquamous,1,histology
+68,A7,Squamous,53,histology
+68,A9,Squamous,175,histology
+68,A9,Adenocarcinoma,26,histology
+68,A7,Adenosquamous,2,histology
+68,A7,Adenocarcinoma,10,histology
+68,A9,Adenosquamous,1,histology
+69,A9,Squamous,175,histology
+69,A7,Squamous,53,histology
+69,A9,Adenocarcinoma,26,histology
+69,A7,Adenocarcinoma,10,histology
+69,A7,Adenosquamous,2,histology
+69,A9,Adenosquamous,1,histology
+70,A9,Squamous,175,histology
+70,A7,Squamous,53,histology
+70,A7,Adenocarcinoma,10,histology
+70,A9,Adenocarcinoma,26,histology
+70,A9,Adenosquamous,1,histology
+70,A7,Adenosquamous,2,histology
+71,A7,Squamous,53,histology
+71,A9,Squamous,175,histology
+71,A9,Adenocarcinoma,26,histology
+71,A7,Adenosquamous,2,histology
+71,A7,Adenocarcinoma,10,histology
+71,A9,Adenosquamous,1,histology
+72,A9,Squamous,175,histology
+72,A7,Squamous,53,histology
+72,A9,Adenocarcinoma,26,histology
+72,A7,Adenosquamous,2,histology
+72,A7,Adenocarcinoma,10,histology
+72,A9,Adenosquamous,1,histology
+73,A9,Squamous,175,histology
+73,A7,Squamous,53,histology
+73,A9,Adenocarcinoma,26,histology
+73,A7,Adenocarcinoma,10,histology
+73,A7,Adenosquamous,2,histology
+73,A9,Adenosquamous,1,histology
+74,A9,Squamous,175,histology
+74,A7,Squamous,53,histology
+74,A9,Adenocarcinoma,26,histology
+74,A7,Adenocarcinoma,10,histology
+74,A7,Adenosquamous,2,histology
+74,A9,Adenosquamous,1,histology
+75,A9,Squamous,175,histology
+75,A7,Squamous,53,histology
+75,A7,Adenocarcinoma,10,histology
+75,A9,Adenocarcinoma,26,histology
+75,A9,Adenosquamous,1,histology
+75,A7,Adenosquamous,2,histology
+76,A9,Squamous,175,histology
+76,A7,Squamous,53,histology
+76,A9,Adenocarcinoma,26,histology
+76,A7,Adenocarcinoma,10,histology
+76,A7,Adenosquamous,2,histology
+76,A9,Adenosquamous,1,histology
+77,A9,Squamous,175,histology
+77,A9,Adenocarcinoma,26,histology
+77,A7,Adenocarcinoma,10,histology
+77,A7,Squamous,53,histology
+77,A7,Adenosquamous,2,histology
+77,A9,Adenosquamous,1,histology
+78,A7,Squamous,53,histology
+78,A9,Squamous,175,histology
+78,A9,Adenocarcinoma,26,histology
+78,A7,Adenocarcinoma,10,histology
+78,A7,Adenosquamous,2,histology
+78,A9,Adenosquamous,1,histology
+79,A9,Squamous,175,histology
+79,A7,Squamous,53,histology
+79,A9,Adenocarcinoma,26,histology
+79,A7,Adenosquamous,2,histology
+79,A9,Adenosquamous,1,histology
+79,A7,Adenocarcinoma,10,histology
+80,A7,Squamous,53,histology
+80,A9,Squamous,175,histology
+80,A9,Adenocarcinoma,26,histology
+80,A7,Adenocarcinoma,10,histology
+80,A7,Adenosquamous,2,histology
+80,A9,Adenosquamous,1,histology
+81,A9,Squamous,175,histology
+81,A7,Squamous,53,histology
+81,A9,Adenocarcinoma,26,histology
+81,A7,Adenosquamous,2,histology
+81,A7,Adenocarcinoma,10,histology
+81,A9,Adenosquamous,1,histology
+82,A7,Squamous,53,histology
+82,A9,Squamous,175,histology
+82,A7,Adenocarcinoma,10,histology
+82,A9,Adenocarcinoma,26,histology
+82,A9,Adenosquamous,1,histology
+82,A7,Adenosquamous,2,histology
+83,A9,Squamous,175,histology
+83,A7,Squamous,53,histology
+83,A9,Adenocarcinoma,26,histology
+83,A7,Adenosquamous,2,histology
+83,A7,Adenocarcinoma,10,histology
+83,A9,Adenosquamous,1,histology
+84,A9,Squamous,175,histology
+84,A7,Squamous,53,histology
+84,A9,Adenocarcinoma,26,histology
+84,A7,Adenosquamous,2,histology
+84,A7,Adenocarcinoma,10,histology
+84,A9,Adenosquamous,1,histology
+85,A7,Squamous,53,histology
+85,A9,Squamous,175,histology
+85,A7,Adenocarcinoma,10,histology
+85,A9,Adenocarcinoma,26,histology
+85,A9,Adenosquamous,1,histology
+85,A7,Adenosquamous,2,histology
+86,A7,Squamous,53,histology
+86,A9,Squamous,175,histology
+86,A7,Adenocarcinoma,10,histology
+86,A9,Adenocarcinoma,26,histology
+86,A7,Adenosquamous,2,histology
+86,A9,Adenosquamous,1,histology
+87,A9,Squamous,175,histology
+87,A7,Squamous,53,histology
+87,A9,Adenocarcinoma,26,histology
+87,A7,Adenocarcinoma,10,histology
+87,A7,Adenosquamous,2,histology
+87,A9,Adenosquamous,1,histology
+88,A9,Squamous,175,histology
+88,A7,Squamous,53,histology
+88,A7,Adenocarcinoma,10,histology
+88,A9,Adenocarcinoma,26,histology
+88,A7,Adenosquamous,2,histology
+88,A9,Adenosquamous,1,histology
+89,A7,Squamous,53,histology
+89,A9,Squamous,175,histology
+89,A9,Adenocarcinoma,26,histology
+89,A9,Adenosquamous,1,histology
+89,A7,Adenosquamous,2,histology
+89,A7,Adenocarcinoma,10,histology
+90,A9,Squamous,175,histology
+90,A7,Squamous,53,histology
+90,A9,Adenocarcinoma,26,histology
+90,A7,Adenocarcinoma,10,histology
+90,A9,Adenosquamous,1,histology
+90,A7,Adenosquamous,2,histology
+91,A9,Squamous,175,histology
+91,A7,Squamous,53,histology
+91,A7,Adenocarcinoma,10,histology
+91,A9,Adenocarcinoma,26,histology
+91,A7,Adenosquamous,2,histology
+91,A9,Adenosquamous,1,histology
+92,A9,Squamous,175,histology
+92,A7,Squamous,53,histology
+92,A9,Adenocarcinoma,26,histology
+92,A9,Adenosquamous,1,histology
+92,A7,Adenocarcinoma,10,histology
+92,A7,Adenosquamous,2,histology
+93,A7,Squamous,53,histology
+93,A9,Squamous,175,histology
+93,A9,Adenocarcinoma,26,histology
+93,A9,Adenosquamous,1,histology
+93,A7,Adenosquamous,2,histology
+93,A7,Adenocarcinoma,10,histology
+94,A7,Squamous,53,histology
+94,A9,Squamous,175,histology
+94,A7,Adenocarcinoma,10,histology
+94,A9,Adenocarcinoma,26,histology
+94,A7,Adenosquamous,2,histology
+94,A9,Adenosquamous,1,histology
+95,A9,Squamous,175,histology
+95,A7,Squamous,53,histology
+95,A9,Adenocarcinoma,26,histology
+95,A7,Adenocarcinoma,10,histology
+95,A7,Adenosquamous,2,histology
+95,A9,Adenosquamous,1,histology
+96,A9,Squamous,175,histology
+96,A7,Squamous,53,histology
+96,A9,Adenocarcinoma,26,histology
+96,A7,Adenocarcinoma,10,histology
+96,A7,Adenosquamous,2,histology
+96,A9,Adenosquamous,1,histology
+97,A9,Squamous,175,histology
+97,A7,Squamous,53,histology
+97,A9,Adenocarcinoma,26,histology
+97,A7,Adenocarcinoma,10,histology
+97,A9,Adenosquamous,1,histology
+97,A7,Adenosquamous,2,histology
+98,A9,Squamous,175,histology
+98,A7,Squamous,53,histology
+98,A7,Adenocarcinoma,10,histology
+98,A9,Adenocarcinoma,26,histology
+98,A9,Adenosquamous,1,histology
+98,A7,Adenosquamous,2,histology
+99,A9,Squamous,175,histology
+99,A7,Squamous,53,histology
+99,A9,Adenocarcinoma,26,histology
+99,A7,Adenosquamous,2,histology
+99,A7,Adenocarcinoma,10,histology
+99,A9,Adenosquamous,1,histology
+100,A9,Squamous,175,histology
+100,A7,Adenocarcinoma,10,histology
+100,A9,Adenocarcinoma,26,histology
+100,A9,Adenosquamous,1,histology
+100,A7,Squamous,53,histology
+100,A7,Adenosquamous,2,histology
+1,A9,A7,49,real clade
+1,A7,A7,16,real clade
+1,A7,A9,49,real clade
+1,A9,A9,153,real clade
+2,A9,A7,44,real clade
+2,A7,A7,21,real clade
+2,A7,A9,44,real clade
+2,A9,A9,158,real clade
+3,A9,A7,49,real clade
+3,A7,A7,16,real clade
+3,A9,A9,153,real clade
+3,A7,A9,49,real clade
+4,A9,A7,44,real clade
+4,A7,A7,21,real clade
+4,A9,A9,158,real clade
+4,A7,A9,44,real clade
+5,A7,A7,20,real clade
+5,A9,A7,45,real clade
+5,A9,A9,157,real clade
+5,A7,A9,45,real clade
+6,A9,A7,49,real clade
+6,A7,A7,16,real clade
+6,A9,A9,153,real clade
+6,A7,A9,49,real clade
+7,A9,A7,49,real clade
+7,A7,A7,16,real clade
+7,A7,A9,49,real clade
+7,A9,A9,153,real clade
+8,A7,A7,18,real clade
+8,A9,A7,47,real clade
+8,A9,A9,155,real clade
+8,A7,A9,47,real clade
+9,A9,A7,47,real clade
+9,A7,A7,18,real clade
+9,A9,A9,155,real clade
+9,A7,A9,47,real clade
+10,A9,A7,45,real clade
+10,A7,A7,20,real clade
+10,A9,A9,157,real clade
+10,A7,A9,45,real clade
+11,A9,A7,47,real clade
+11,A7,A7,18,real clade
+11,A7,A9,47,real clade
+11,A9,A9,155,real clade
+12,A9,A7,48,real clade
+12,A7,A7,17,real clade
+12,A9,A9,154,real clade
+12,A7,A9,48,real clade
+13,A9,A7,50,real clade
+13,A7,A7,15,real clade
+13,A9,A9,152,real clade
+13,A7,A9,50,real clade
+14,A9,A7,45,real clade
+14,A7,A7,20,real clade
+14,A9,A9,157,real clade
+14,A7,A9,45,real clade
+15,A9,A7,52,real clade
+15,A7,A7,13,real clade
+15,A9,A9,150,real clade
+15,A7,A9,52,real clade
+16,A7,A7,17,real clade
+16,A9,A7,48,real clade
+16,A9,A9,154,real clade
+16,A7,A9,48,real clade
+17,A9,A7,51,real clade
+17,A7,A7,14,real clade
+17,A7,A9,51,real clade
+17,A9,A9,151,real clade
+18,A9,A7,47,real clade
+18,A7,A7,18,real clade
+18,A9,A9,155,real clade
+18,A7,A9,47,real clade
+19,A9,A7,48,real clade
+19,A7,A7,17,real clade
+19,A9,A9,154,real clade
+19,A7,A9,48,real clade
+20,A9,A7,51,real clade
+20,A7,A7,14,real clade
+20,A9,A9,151,real clade
+20,A7,A9,51,real clade
+21,A9,A7,48,real clade
+21,A7,A7,17,real clade
+21,A9,A9,154,real clade
+21,A7,A9,48,real clade
+22,A9,A7,50,real clade
+22,A7,A7,15,real clade
+22,A9,A9,152,real clade
+22,A7,A9,50,real clade
+23,A9,A7,43,real clade
+23,A7,A7,22,real clade
+23,A9,A9,159,real clade
+23,A7,A9,43,real clade
+24,A9,A7,45,real clade
+24,A7,A7,20,real clade
+24,A7,A9,45,real clade
+24,A9,A9,157,real clade
+25,A9,A7,50,real clade
+25,A7,A7,15,real clade
+25,A9,A9,152,real clade
+25,A7,A9,50,real clade
+26,A9,A7,44,real clade
+26,A7,A7,21,real clade
+26,A7,A9,44,real clade
+26,A9,A9,158,real clade
+27,A7,A7,17,real clade
+27,A9,A7,48,real clade
+27,A9,A9,154,real clade
+27,A7,A9,48,real clade
+28,A7,A7,20,real clade
+28,A9,A7,45,real clade
+28,A9,A9,157,real clade
+28,A7,A9,45,real clade
+29,A7,A7,18,real clade
+29,A9,A7,47,real clade
+29,A7,A9,47,real clade
+29,A9,A9,155,real clade
+30,A9,A7,46,real clade
+30,A7,A7,19,real clade
+30,A9,A9,156,real clade
+30,A7,A9,46,real clade
+31,A9,A7,50,real clade
+31,A7,A7,15,real clade
+31,A9,A9,152,real clade
+31,A7,A9,50,real clade
+32,A9,A7,47,real clade
+32,A7,A7,18,real clade
+32,A9,A9,155,real clade
+32,A7,A9,47,real clade
+33,A7,A7,19,real clade
+33,A9,A7,46,real clade
+33,A9,A9,156,real clade
+33,A7,A9,46,real clade
+34,A7,A7,14,real clade
+34,A9,A7,51,real clade
+34,A9,A9,151,real clade
+34,A7,A9,51,real clade
+35,A9,A7,48,real clade
+35,A7,A7,17,real clade
+35,A9,A9,154,real clade
+35,A7,A9,48,real clade
+36,A9,A7,45,real clade
+36,A7,A7,20,real clade
+36,A7,A9,45,real clade
+36,A9,A9,157,real clade
+37,A9,A7,49,real clade
+37,A7,A7,16,real clade
+37,A9,A9,153,real clade
+37,A7,A9,49,real clade
+38,A9,A7,50,real clade
+38,A7,A7,15,real clade
+38,A9,A9,152,real clade
+38,A7,A9,50,real clade
+39,A7,A7,18,real clade
+39,A9,A7,47,real clade
+39,A9,A9,155,real clade
+39,A7,A9,47,real clade
+40,A7,A7,18,real clade
+40,A9,A7,47,real clade
+40,A9,A9,155,real clade
+40,A7,A9,47,real clade
+41,A9,A7,49,real clade
+41,A7,A7,16,real clade
+41,A9,A9,153,real clade
+41,A7,A9,49,real clade
+42,A9,A7,58,real clade
+42,A7,A7,7,real clade
+42,A7,A9,58,real clade
+42,A9,A9,144,real clade
+43,A9,A7,53,real clade
+43,A7,A7,12,real clade
+43,A9,A9,149,real clade
+43,A7,A9,53,real clade
+44,A9,A7,46,real clade
+44,A7,A7,19,real clade
+44,A7,A9,46,real clade
+44,A9,A9,156,real clade
+45,A7,A7,21,real clade
+45,A9,A7,44,real clade
+45,A7,A9,44,real clade
+45,A9,A9,158,real clade
+46,A9,A7,53,real clade
+46,A7,A7,12,real clade
+46,A9,A9,149,real clade
+46,A7,A9,53,real clade
+47,A9,A7,48,real clade
+47,A7,A7,17,real clade
+47,A9,A9,154,real clade
+47,A7,A9,48,real clade
+48,A9,A7,47,real clade
+48,A7,A7,18,real clade
+48,A9,A9,155,real clade
+48,A7,A9,47,real clade
+49,A9,A7,45,real clade
+49,A7,A7,20,real clade
+49,A9,A9,157,real clade
+49,A7,A9,45,real clade
+50,A9,A7,49,real clade
+50,A7,A7,16,real clade
+50,A9,A9,153,real clade
+50,A7,A9,49,real clade
+51,A9,A7,45,real clade
+51,A7,A7,20,real clade
+51,A9,A9,157,real clade
+51,A7,A9,45,real clade
+52,A9,A7,40,real clade
+52,A7,A7,25,real clade
+52,A9,A9,162,real clade
+52,A7,A9,40,real clade
+53,A9,A7,44,real clade
+53,A7,A7,21,real clade
+53,A9,A9,158,real clade
+53,A7,A9,44,real clade
+54,A9,A7,46,real clade
+54,A7,A7,19,real clade
+54,A9,A9,156,real clade
+54,A7,A9,46,real clade
+55,A9,A7,46,real clade
+55,A7,A7,19,real clade
+55,A9,A9,156,real clade
+55,A7,A9,46,real clade
+56,A9,A7,45,real clade
+56,A7,A7,20,real clade
+56,A9,A9,157,real clade
+56,A7,A9,45,real clade
+57,A9,A7,48,real clade
+57,A7,A7,17,real clade
+57,A7,A9,48,real clade
+57,A9,A9,154,real clade
+58,A9,A7,48,real clade
+58,A7,A7,17,real clade
+58,A7,A9,48,real clade
+58,A9,A9,154,real clade
+59,A7,A7,20,real clade
+59,A9,A7,45,real clade
+59,A9,A9,157,real clade
+59,A7,A9,45,real clade
+60,A9,A7,49,real clade
+60,A7,A7,16,real clade
+60,A9,A9,153,real clade
+60,A7,A9,49,real clade
+61,A7,A7,16,real clade
+61,A9,A7,49,real clade
+61,A9,A9,153,real clade
+61,A7,A9,49,real clade
+62,A9,A7,46,real clade
+62,A7,A7,19,real clade
+62,A9,A9,156,real clade
+62,A7,A9,46,real clade
+63,A9,A7,49,real clade
+63,A7,A7,16,real clade
+63,A7,A9,49,real clade
+63,A9,A9,153,real clade
+64,A7,A7,22,real clade
+64,A9,A7,43,real clade
+64,A9,A9,159,real clade
+64,A7,A9,43,real clade
+65,A9,A7,51,real clade
+65,A7,A7,14,real clade
+65,A9,A9,151,real clade
+65,A7,A9,51,real clade
+66,A9,A7,49,real clade
+66,A7,A7,16,real clade
+66,A7,A9,49,real clade
+66,A9,A9,153,real clade
+67,A9,A7,46,real clade
+67,A7,A7,19,real clade
+67,A7,A9,46,real clade
+67,A9,A9,156,real clade
+68,A7,A7,18,real clade
+68,A9,A7,47,real clade
+68,A9,A9,155,real clade
+68,A7,A9,47,real clade
+69,A9,A7,45,real clade
+69,A7,A7,20,real clade
+69,A9,A9,157,real clade
+69,A7,A9,45,real clade
+70,A9,A7,49,real clade
+70,A7,A7,16,real clade
+70,A9,A9,153,real clade
+70,A7,A9,49,real clade
+71,A7,A7,18,real clade
+71,A9,A7,47,real clade
+71,A9,A9,155,real clade
+71,A7,A9,47,real clade
+72,A9,A7,51,real clade
+72,A7,A7,14,real clade
+72,A9,A9,151,real clade
+72,A7,A9,51,real clade
+73,A9,A7,50,real clade
+73,A7,A7,15,real clade
+73,A7,A9,50,real clade
+73,A9,A9,152,real clade
+74,A9,A7,52,real clade
+74,A7,A7,13,real clade
+74,A9,A9,150,real clade
+74,A7,A9,52,real clade
+75,A9,A7,48,real clade
+75,A7,A7,17,real clade
+75,A9,A9,154,real clade
+75,A7,A9,48,real clade
+76,A9,A7,41,real clade
+76,A7,A7,24,real clade
+76,A7,A9,41,real clade
+76,A9,A9,161,real clade
+77,A9,A7,47,real clade
+77,A7,A7,18,real clade
+77,A9,A9,155,real clade
+77,A7,A9,47,real clade
+78,A7,A7,17,real clade
+78,A9,A7,48,real clade
+78,A9,A9,154,real clade
+78,A7,A9,48,real clade
+79,A9,A7,52,real clade
+79,A7,A7,13,real clade
+79,A9,A9,150,real clade
+79,A7,A9,52,real clade
+80,A7,A7,15,real clade
+80,A9,A7,50,real clade
+80,A9,A9,152,real clade
+80,A7,A9,50,real clade
+81,A9,A7,48,real clade
+81,A7,A7,17,real clade
+81,A9,A9,154,real clade
+81,A7,A9,48,real clade
+82,A7,A7,17,real clade
+82,A9,A7,48,real clade
+82,A9,A9,154,real clade
+82,A7,A9,48,real clade
+83,A9,A7,48,real clade
+83,A7,A7,17,real clade
+83,A9,A9,154,real clade
+83,A7,A9,48,real clade
+84,A9,A7,47,real clade
+84,A7,A7,18,real clade
+84,A9,A9,155,real clade
+84,A7,A9,47,real clade
+85,A7,A7,19,real clade
+85,A9,A7,46,real clade
+85,A9,A9,156,real clade
+85,A7,A9,46,real clade
+86,A7,A7,14,real clade
+86,A9,A7,51,real clade
+86,A9,A9,151,real clade
+86,A7,A9,51,real clade
+87,A9,A7,49,real clade
+87,A7,A7,16,real clade
+87,A9,A9,153,real clade
+87,A7,A9,49,real clade
+88,A9,A7,48,real clade
+88,A7,A7,17,real clade
+88,A9,A9,154,real clade
+88,A7,A9,48,real clade
+89,A7,A7,17,real clade
+89,A9,A7,48,real clade
+89,A9,A9,154,real clade
+89,A7,A9,48,real clade
+90,A9,A7,48,real clade
+90,A7,A7,17,real clade
+90,A9,A9,154,real clade
+90,A7,A9,48,real clade
+91,A9,A7,44,real clade
+91,A7,A7,21,real clade
+91,A7,A9,44,real clade
+91,A9,A9,158,real clade
+92,A9,A7,52,real clade
+92,A7,A7,13,real clade
+92,A9,A9,150,real clade
+92,A7,A9,52,real clade
+93,A7,A7,16,real clade
+93,A9,A7,49,real clade
+93,A9,A9,153,real clade
+93,A7,A9,49,real clade
+94,A7,A7,22,real clade
+94,A9,A7,43,real clade
+94,A7,A9,43,real clade
+94,A9,A9,159,real clade
+95,A9,A7,45,real clade
+95,A7,A7,20,real clade
+95,A9,A9,157,real clade
+95,A7,A9,45,real clade
+96,A9,A7,38,real clade
+96,A7,A7,27,real clade
+96,A9,A9,164,real clade
+96,A7,A9,38,real clade
+97,A9,A7,46,real clade
+97,A7,A7,19,real clade
+97,A9,A9,156,real clade
+97,A7,A9,46,real clade
+98,A9,A7,47,real clade
+98,A7,A7,18,real clade
+98,A9,A9,155,real clade
+98,A7,A9,47,real clade
+99,A9,A7,47,real clade
+99,A7,A7,18,real clade
+99,A9,A9,155,real clade
+99,A7,A9,47,real clade
+100,A9,A7,51,real clade
+100,A7,A7,14,real clade
+100,A9,A9,151,real clade
+100,A7,A9,51,real clade

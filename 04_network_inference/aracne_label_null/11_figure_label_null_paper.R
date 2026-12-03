@@ -1,0 +1,163 @@
+#!/usr/bin/env Rscript
+############################################################
+# 11_figure_label_null_paper.R
+#
+# Publication figure for the patient-label permutation test (08_pair_metrics.R).
+#
+#   A  Effect relative to the null, all four metrics on one axis. Each metric
+#      is put on a signed "divergence" z scale: (obs - null mean) / null sd,
+#      sign flipped for the three similarities so that RIGHT always means
+#      "A7 and A9 more different than random patient splits". Grey dots are
+#      the pseudo pairs on that same scale; the diamond is the real pair.
+#   B-E One panel per metric on its natural scale: stacked dots = pseudo pairs
+#      (one dot per random 65/202 split, stratified by FIGO stage x histology),
+#      line + diamond = real HPV-A7 vs HPV-A9 pair, with the one-sided empirical
+#      P, z and the % difference from the null mean.
+#
+# Colour: the real pair is an A7-vs-A9 contrast, so it takes the purple the
+# repo already uses for "both clades" (07_dependency: #5E3C99, the blend of
+# #4E79A7 and #CB6A5C). Null in neutral grey. Clade colours themselves appear
+# in the legend chips so the contrast reads at a glance.
+#
+# Args: [matched|full]  (default matched). Writes PDF (cairo) + 600 dpi PNG.
+############################################################
+options(bitmapType = "cairo")
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
+
+W   <- "/STORAGE/csbig/jruiz/cesc_network/ARACNE_AP/label_null_full/results"
+VER <- if (length(commandArgs(TRUE))) commandArgs(TRUE)[1] else "matched"
+OB  <- "real_samerule"          # same sort/dedup as the pseudo networks; original files give the same values
+FONT <- if ("Times New Roman" %in% systemfonts::system_fonts()$family) "Times New Roman" else "DejaVu Serif"
+
+COL_A7 <- "#4E79A7"; COL_A9 <- "#CB6A5C"; COL_OBS <- "#5E3C99"
+COL_NULL <- "grey62"; COL_NULL_D <- "grey35"
+
+D <- fread(file.path(W, "pair_metrics_all.tsv"))[version == VER]
+T <- fread(file.path(W, "label_null_test.tsv"))[version == VER & observed_pair == OB]
+B <- T$B[1]
+
+M <- data.table(
+  metric = c("Jaccard", "ARI", "ARI_infomap", "Spearman", "KS"),
+  sim    = c(TRUE, TRUE, TRUE, TRUE, FALSE),
+  short  = c("Edge overlap", "Module agreement (Louvain)", "Module agreement (Infomap)",
+             "Hub concordance", "Degree-distribution distance"),
+  xlab   = c("Edge Jaccard index", "Adjusted Rand index, Louvain", "Adjusted Rand index, Infomap",
+             "Degree-sequence Spearman \u03c1", "Kolmogorov\u2013Smirnov D"),
+  tag    = c("B", "C", "D", "E", "F"))
+D <- D[!is.na(ARI_infomap)]
+
+nul <- melt(D[!pair %like% "^real"], id.vars = "pair", measure.vars = M$metric, variable.name = "metric")
+obs <- melt(D[pair == OB], id.vars = "pair", measure.vars = M$metric, variable.name = "metric")
+nul[, metric := as.character(metric)]; obs[, metric := as.character(metric)]
+
+fmtp <- function(p, fl) if (p <= fl + 1e-12) sprintf("≤ %.3f", fl) else sprintf("= %.2f", p)
+
+thm <- theme_classic(base_family = FONT, base_size = 9) +
+  theme(plot.title = element_text(size = 9.5, face = "bold", hjust = 0, margin = margin(b = 2)),
+        plot.subtitle = element_text(size = 7.6, colour = "grey30", margin = margin(b = 4)),
+        plot.tag = element_text(size = 11, face = "bold", family = FONT),
+        axis.text = element_text(size = 7.8, colour = "black"),
+        axis.title = element_text(size = 8.4),
+        axis.line = element_line(linewidth = 0.3), axis.ticks = element_line(linewidth = 0.3),
+        legend.position = "none", plot.margin = margin(5, 8, 3, 5))
+
+## ---------- A: standardised divergence ----------
+zt <- rbindlist(lapply(seq_len(nrow(M)), function(i) {
+  m <- M[i]; v <- nul[metric == m$metric]$value; o <- obs[metric == m$metric]$value
+  s <- if (m$sim) -1 else 1
+  rbind(data.table(metric = m$metric, kind = "null", z = s * (v - mean(v)) / sd(v)),
+        data.table(metric = m$metric, kind = "obs",  z = s * (o - mean(v)) / sd(v)))
+}))
+zt[, lab := factor(M$short[match(metric, M$metric)], levels = rev(M$short))]
+pl <- merge(zt[kind == "obs"], T[, .(metric, p_empirical, p_floor)], by = "metric")
+pl[, ptxt := sprintf("P %s", mapply(fmtp, p_empirical, p_floor))]
+set.seed(7)
+zmax <- ceiling(max(abs(zt$z)) + 0.5)
+pA <- ggplot(zt[kind == "null"], aes(z, lab)) +
+  annotate("rect", xmin = -Inf, xmax = 0, ymin = -Inf, ymax = Inf, fill = "grey96") +
+  geom_vline(xintercept = 0, linewidth = 0.3, colour = "grey55") +
+  geom_jitter(height = 0.13, width = 0, size = 1.2, colour = COL_NULL, alpha = 0.9, stroke = 0) +
+  geom_segment(data = pl, aes(x = 0, xend = z, y = lab, yend = lab), colour = COL_OBS, linewidth = 0.55) +
+  geom_point(data = pl, shape = 23, size = 3.1, fill = COL_OBS, colour = "white", stroke = 0.4) +
+  geom_text(data = pl, aes(label = ptxt, hjust = ifelse(z > 0, -0.22, 1.22)), size = 2.6,
+            family = FONT, colour = "grey15", fontface = "italic") +
+  annotate("text", x = zmax, y = Inf, label = "A7 and A9 more different than chance →",
+           hjust = 1, vjust = 1.3, size = 2.45, family = FONT, colour = "grey30") +
+  annotate("text", x = -zmax, y = Inf, label = "← more similar than chance",
+           hjust = 0, vjust = 1.3, size = 2.45, family = FONT, colour = "grey30") +
+  scale_x_continuous(limits = c(-zmax, zmax), breaks = seq(-zmax, zmax, 2), expand = c(0, 0)) +
+  scale_y_discrete(expand = expansion(add = c(0.55, 0.95))) +
+  coord_cartesian(clip = "off") +
+  labs(tag = "A", title = "Real HPV-A7 vs HPV-A9 pair against random patient splits",
+       x = "Signed z relative to the permutation null", y = NULL) + thm +
+  theme(plot.margin = margin(5, 48, 3, 5))
+
+## stacked dots with a fixed size: bin on x, stack on y (one dot = one pseudo pair)
+stack_dots <- function(v, nb = 16) {
+  br <- seq(min(v), max(v), length.out = nb + 1); b <- findInterval(v, br, rightmost.closed = TRUE)
+  ctr <- (br[-1] + br[-length(br)]) / 2
+  d <- data.table(x = ctr[b], b = b)[order(b)]; d[, y := seq_len(.N), by = b]; d
+}
+
+mk <- function(i) {
+  m <- M[i]; v <- nul[metric == m$metric]$value; o <- obs[metric == m$metric]$value
+  t <- T[metric == m$metric]
+  rng <- range(c(v, o)); pad <- 0.08 * diff(rng)
+  sd_ <- stack_dots(v); ymax <- max(10, max(sd_$y) + 3)
+  dpct <- 100 * (o - mean(v)) / mean(v)
+  sub <- sprintf("%s\nP %s,  z = %s,  %s%.0f%% vs null mean",
+                 ifelse(m$sim, "Lower = more different", "Higher = more different"),
+                 fmtp(t$p_empirical, t$p_floor), sub("-", "−", sprintf("%.1f", t$z)),
+                 ifelse(dpct > 0, "+", "−"), abs(dpct))
+  left <- o < mean(v)
+  ggplot(sd_, aes(x, y)) +
+    annotate("segment", x = mean(v), xend = mean(v), y = 0.3, yend = ymax * 0.8, linewidth = 0.3,
+             linetype = "22", colour = "grey40") +
+    annotate("text", x = mean(v), y = ymax * 0.8, label = "null mean", size = 2.3, family = FONT,
+             colour = "grey35", vjust = -0.4) +
+    geom_point(shape = 21, size = 1.9, fill = COL_NULL, colour = COL_NULL_D, stroke = 0.3) +
+    annotate("segment", x = o, xend = o, y = 0.3, yend = ymax * 0.62, colour = COL_OBS, linewidth = 0.7) +
+    annotate("point", x = o, y = ymax * 0.62, shape = 23, size = 3.1, fill = COL_OBS, colour = "white", stroke = 0.4) +
+    annotate("text", x = o, y = ymax * 0.62, label = "  A7 vs A9  ", hjust = ifelse(left, 0, 1),
+             size = 2.6, family = FONT, colour = COL_OBS, fontface = "bold") +
+    scale_x_continuous(limits = c(rng[1] - pad, rng[2] + pad), breaks = scales::pretty_breaks(4)) +
+    scale_y_continuous(limits = c(0, ymax), breaks = NULL, expand = c(0, 0)) +
+    labs(tag = m$tag, title = m$short, subtitle = sub, x = m$xlab, y = NULL) +
+    thm + theme(axis.line.y = element_blank())
+}
+pBE <- lapply(seq_len(nrow(M)), mk)
+
+## ---------- legend strip ----------
+leg <- ggplot() +
+  annotate("point", x = 0.02, y = 0, size = 2, shape = 21, fill = COL_NULL, colour = COL_NULL_D, stroke = 0.3) +
+  annotate("text", x = 0.035, y = 0, label = sprintf("Pseudo pair: random 65 / 202 split within FIGO stage × histology (B = %d)", B),
+           hjust = 0, size = 2.6, family = FONT, colour = "grey15") +
+  annotate("point", x = 0.64, y = 0, shape = 23, size = 2.9, fill = COL_OBS, colour = "white", stroke = 0.4) +
+  annotate("text", x = 0.655, y = 0, label = "Real pair:", hjust = 0, size = 2.6, family = FONT, colour = "grey15") +
+  annotate("label", x = 0.765, y = 0, label = "HPV-A7", fill = COL_A7, colour = "white", size = 2.5, hjust = 0,
+           family = FONT, fontface = "bold", label.size = 0, label.padding = unit(0.14, "lines")) +
+  annotate("text", x = 0.855, y = 0, label = "vs", size = 2.5, family = FONT, colour = "grey15") +
+  annotate("label", x = 0.875, y = 0, label = "HPV-A9", fill = COL_A9, colour = "white", size = 2.5, hjust = 0,
+           family = FONT, fontface = "bold", label.size = 0, label.padding = unit(0.14, "lines")) +
+  scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) + scale_y_continuous(limits = c(-1, 1)) + theme_void()
+
+cap <- sprintf(paste(
+  "ARACNe-AP networks (100 bootstraps, P < 1e-8, DPI), %s.",
+  "Null: the 267 tumours are split at random into 65 and 202 within FIGO stage × histology strata, so every pseudo pair has the size",
+  "and clinical composition of the real pair and only clade identity is shuffled. One-sided empirical P = (1 + #null pairs at least as",
+  "divergent) / (B + 1); floor 1/(B + 1) = %.3f. z = (observed − null mean) / null SD; in A the sign is set so that positive means more",
+  "different than chance for every metric."),
+  ifelse(VER == "matched", "edge-matched as in the main analysis (giant component, equal edge count)", "full consolidated edge sets"),
+  1 / (B + 1))
+cap <- paste(strwrap(cap, width = 140), collapse = "\n")
+capg <- ggplot() + annotate("text", x = 0, y = 1, label = cap, hjust = 0, vjust = 1, size = 2.25,
+                            family = FONT, colour = "grey30", lineheight = 1.15) +
+  scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) + scale_y_continuous(limits = c(0, 1)) + theme_void()
+
+## panel A is wrapped so its long y labels do not push the B-E grid to the right
+fig <- wrap_elements(full = pA) / leg / wrap_plots(c(pBE, list(plot_spacer())), ncol = 2) / capg +
+  plot_layout(heights = c(1.05, 0.06, 2.55, 0.26))
+f <- file.path(W, sprintf("Figure_label_permutation_%s_B%d", VER, B))
+ggsave(paste0(f, ".pdf"), fig, width = 7.2, height = 10.6, device = cairo_pdf)
+ggsave(paste0(f, ".png"), fig, width = 7.2, height = 10.6, dpi = 600, bg = "white")
+cat(f, "\n")
