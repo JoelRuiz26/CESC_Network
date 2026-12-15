@@ -11,7 +11,7 @@
 #      the pseudo pairs on that same scale; the diamond is the real pair.
 #   B-G One panel per metric on its natural scale: stacked dots = pseudo pairs
 #      (one dot per random 65/202 split, stratified by FIGO stage x histology),
-#      line + diamond = real HPV-A7 vs HPV-A9 pair, with the one-sided empirical
+#      line + diamond = real HPV-A7 vs HPV-A9 pair, with the two-sided empirical (distance to the centre)
 #      P, z and the % difference from the null mean.
 #
 # Colour: the real pair is an A7-vs-A9 contrast, so it takes the purple the
@@ -145,8 +145,8 @@ leg <- ggplot() +
 cap <- sprintf(paste(
   "ARACNe-AP networks (100 bootstraps, P < 1e-8, DPI), %s.",
   "Null: the 267 tumours are split at random into 65 and 202 within FIGO stage × histology strata, so every pseudo pair has the size",
-  "and clinical composition of the real pair and only clade identity is shuffled. One-sided empirical P = (1 + #null pairs at least as",
-  "divergent) / (B + 1); floor 1/(B + 1) = %.3f. z = (observed − null mean) / null SD; in A the sign is set so that positive means more",
+  "and clinical composition of the real pair and only clade identity is shuffled. Two-sided empirical P = (1 + #null pairs with |null − c| ≥ |observed − c|)",
+  "/ (B + 1), c = mean of the B + 1 values; floor 1/(B + 1) = %.3f. z = (observed − null mean) / null SD; in A the sign is set so that positive means more",
   "different than chance for every metric. F: degree Spearman restricted to the union of the A7 and A9 malignant signatures",
   "(%d genes; DEGs A7 vs A9 that are also deregulated against normal tissue)."),
   ifelse(VER == "matched", "edge-matched as in the main analysis (giant component, equal edge count)", "full consolidated edge sets"),

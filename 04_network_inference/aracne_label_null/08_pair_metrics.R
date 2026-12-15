@@ -28,10 +28,18 @@
 #   KS D     between the two degree vectors, same universe  (distance)
 # They are also computed on the full, unmatched networks as a sensitivity check.
 #
-# One-sided empirical p, in the direction of "more different than chance":
-#   similarity: p = (1 + #{null <= obs}) / (B + 1)
-#   distance:   p = (1 + #{null >= obs}) / (B + 1)
-# z = (obs - mean(null)) / sd(null).
+#   trans_diff   global transitivity, A7 minus A9           (difference)
+#   assort_diff  degree assortativity, A7 minus A9          (difference)
+#            (per-network values kept in pair_topo.tsv)
+#
+# Main test, two-sided by distance to the centre (p_empirical):
+#   c = mean of the B + 1 values (B null pairs + observed)
+#   p = (1 + #{|null - c| >= |obs - c|}) / (B + 1)
+# BH over every metric within each observed pair x version (q_BH).
+# Kept apart: one-sided p in the direction of "more different than chance"
+# (p_one_sided; similarity: null <= obs, distance: null >= obs; NA for the
+# A7 - A9 differences, which have no declared direction),
+# z = (obs - mean(null)) / sd(null), and the skewness of the null (null_skew).
 #
 # The real pair is tested twice: the original pipeline files ("real") and the
 # same files rebuilt with the exact sort/dedup steps of the pseudo networks
@@ -132,6 +140,15 @@ sig_metrics <- function(g7, g9) {
   data.table(Spearman_sig = sp(SIGU), Spearman_sigA7 = sp(SIG7), Spearman_sigA9 = sp(SIG9), n_sig = length(SIGU))
 }
 
+## global transitivity and degree assortativity of each network; tested as A7 - A9
+topo_metrics <- function(g7, g9) {
+  tr <- function(g) transitivity(g, type = "global")
+  as <- function(g) assortativity_degree(g, directed = FALSE)
+  t7 <- tr(g7); t9 <- tr(g9); a7 <- as(g7); a9 <- as(g9)
+  data.table(transitivity_A7 = t7, transitivity_A9 = t9, assort_A7 = a7, assort_A9 = a9,
+             trans_diff = t7 - t9, assort_diff = a7 - a9)
+}
+
 pair_graphs <- function(f7, f9) {
   e7 <- read_el(f7); e9 <- read_el(f9)
   list(matched = match_pair(e7, e9), full = list(A7 = mk_graph(e7), A9 = mk_graph(e9)))
@@ -141,12 +158,14 @@ pair_graphs <- function(f7, f9) {
 cache_f <- file.path(OUT, "pair_metrics.tsv")
 info_f  <- file.path(OUT, "pair_infomap.tsv")
 sig_f   <- file.path(OUT, "pair_signature.tsv")
+topo_f  <- file.path(OUT, "pair_topo.tsv")
 done  <- if (file.exists(cache_f)) fread(cache_f)$pair else character()
 donei <- if (file.exists(info_f))  fread(info_f)$pair  else character()
 dones <- if (file.exists(sig_f))   fread(sig_f)$pair   else character()
+donet <- if (file.exists(topo_f))  fread(topo_f)$pair  else character()
 for (id in c("real", "real_samerule", sprintf("p%03d", 1:100))) {
-  need_m <- !id %in% done; need_i <- !id %in% donei; need_s <- !id %in% dones
-  if (!need_m && !need_i && !need_s) next
+  need_m <- !id %in% done; need_i <- !id %in% donei; need_s <- !id %in% dones; need_t <- !id %in% donet
+  if (!need_m && !need_i && !need_s && !need_t) next
   if (id == "real") {
     f7 <- file.path(REAL, "A7", "network_A7_AP_sort_unique.txt")
     f9 <- file.path(REAL, "A9", "network_A9_AP_sort_unique.txt")
@@ -172,25 +191,40 @@ for (id in c("real", "real_samerule", sprintf("p%03d", 1:100))) {
                cbind(pair = id, version = "full",    sig_metrics(G$full$A7, G$full$A9)))
     fwrite(r, sig_f, sep = "\t", append = file.exists(sig_f))
   }
+  if (need_t) {
+    r <- rbind(cbind(pair = id, version = "matched", topo_metrics(G$matched$A7, G$matched$A9)),
+               cbind(pair = id, version = "full",    topo_metrics(G$full$A7, G$full$A9)))
+    fwrite(r, topo_f, sep = "\t", append = file.exists(topo_f))
+  }
   log_msg("%s listo (%.0f s)", id, as.numeric(difftime(Sys.time(), t0, units = "secs")))
 }
 
 ## ---- test ----
 D <- merge(fread(cache_f), fread(info_f), by = c("pair", "version"), all.x = TRUE)
 D <- merge(D, fread(sig_f), by = c("pair", "version"), all.x = TRUE)
+D <- merge(D, fread(topo_f), by = c("pair", "version"), all.x = TRUE)
 fwrite(D, file.path(OUT, "pair_metrics_all.tsv"), sep = "\t")   # complete per-pair topology table
-D <- D[!is.na(ARI_infomap) & !is.na(Spearman_sig)]                                     # test only on pairs with every metric
+D <- D[!is.na(ARI_infomap) & !is.na(Spearman_sig) & !is.na(trans_diff)]               # test only on pairs with every metric
 if (D[!pair %like% "^real", uniqueN(pair)] < 2) { log_msg("menos de 2 pares falsos listos; sin prueba todavía"); quit(save = "no") }
 dirn <- c(Jaccard = "sim", Spearman = "sim", ARI = "sim", ARI_infomap = "sim", KS = "dist",
-          Spearman_sig = "sim", Spearman_sigA7 = "sim", Spearman_sigA9 = "sim")
-res <- rbindlist(lapply(c("real", "real_samerule"), function(ob) rbindlist(lapply(c("matched", "full"), function(v) rbindlist(lapply(names(dirn), function(m) {
-  obs <- D[pair == ob & version == v][[m]]
-  nul <- D[!pair %like% "^real" & version == v][[m]]
-  B <- length(nul)
-  p <- if (dirn[[m]] == "sim") (1 + sum(nul <= obs)) / (B + 1) else (1 + sum(nul >= obs)) / (B + 1)
-  data.table(observed_pair = ob, version = v, metric = m, direction = ifelse(dirn[[m]] == "sim", "lower = more different", "higher = more different"),
-             observed = obs, null_mean = mean(nul), null_sd = sd(nul), null_min = min(nul), null_max = max(nul),
-             B = B, z = (obs - mean(nul)) / sd(nul), p_empirical = p, p_floor = 1 / (B + 1))
-}))))))
+          Spearman_sig = "sim", Spearman_sigA7 = "sim", Spearman_sigA9 = "sim",
+          trans_diff = "diff", assort_diff = "diff")
+dlab <- c(sim = "lower = more different", dist = "higher = more different", diff = "A7 - A9, no declared direction")
+skew <- function(x) { m <- mean(x); mean((x - m)^3) / mean((x - m)^2)^1.5 }
+res <- rbindlist(lapply(c("real", "real_samerule"), function(ob) rbindlist(lapply(c("matched", "full"), function(v) {
+  r <- rbindlist(lapply(names(dirn), function(m) {
+    obs <- D[pair == ob & version == v][[m]]
+    nul <- D[!pair %like% "^real" & version == v][[m]]
+    B <- length(nul)
+    ctr <- mean(c(nul, obs))                                    # centre = mean of the B + 1 values
+    p2  <- (1 + sum(abs(nul - ctr) >= abs(obs - ctr))) / (B + 1)
+    p1  <- switch(dirn[[m]], sim = (1 + sum(nul <= obs)) / (B + 1), dist = (1 + sum(nul >= obs)) / (B + 1), diff = NA_real_)
+    data.table(observed_pair = ob, version = v, metric = m, direction = dlab[[dirn[[m]]]],
+               observed = obs, null_mean = mean(nul), null_sd = sd(nul), null_min = min(nul), null_max = max(nul),
+               B = B, z = (obs - mean(nul)) / sd(nul), null_skew = skew(nul),
+               p_empirical = p2, p_one_sided = p1, p_floor = 1 / (B + 1))
+  }))
+  r[, q_BH := p.adjust(p_empirical, "BH")]                     # BH over every metric of this observed pair x version
+}))))
 fwrite(res, file.path(OUT, "label_null_test.tsv"), sep = "\t")
 print(res, digits = 4)
