@@ -36,16 +36,21 @@ D <- fread(file.path(W, "pair_metrics_all.tsv"))[version == VER]
 T <- fread(file.path(W, "label_null_test.tsv"))[version == VER & observed_pair == OB]
 B <- T$B[1]
 
+## type: sim = similarity (lower = more different), dist = distance (higher = more different),
+## diff = A7 - A9 difference (two-sided, no declared direction; |z| in panel A)
 M <- data.table(
-  metric = c("Jaccard", "ARI", "ARI_infomap", "Spearman", "Spearman_sig", "KS"),
-  sim    = c(TRUE, TRUE, TRUE, TRUE, TRUE, FALSE),
+  metric = c("Jaccard", "ARI", "ARI_infomap", "Spearman", "Spearman_sig", "KS", "trans_diff", "assort_diff"),
+  type   = c("sim", "sim", "sim", "sim", "sim", "dist", "diff", "diff"),
   short  = c("Edge overlap", "Module agreement (Louvain)", "Module agreement (Infomap)",
-             "Hub concordance", "Hub concordance, malignant signature", "Degree-distribution distance"),
+             "Hub concordance", "Hub concordance, malignant signature", "Degree-distribution distance",
+             "Transitivity, A7 \u2212 A9", "Degree assortativity, A7 \u2212 A9"),
   xlab   = c("Edge Jaccard index", "Adjusted Rand index, Louvain", "Adjusted Rand index, Infomap",
              "Degree-sequence Spearman \u03c1", "Degree Spearman \u03c1, A7 \u222a A9 signature genes",
-             "Kolmogorov\u2013Smirnov D"),
-  tag    = c("B", "C", "D", "E", "F", "G"))
-D <- D[!is.na(ARI_infomap) & !is.na(Spearman_sig)]
+             "Kolmogorov\u2013Smirnov D", "Global transitivity, A7 \u2212 A9", "Degree assortativity r, A7 \u2212 A9"),
+  tag    = c("B", "C", "D", "E", "F", "G", "H", "I"),
+  a7col  = c(NA, NA, NA, NA, NA, NA, "transitivity_A7", "assort_A7"),
+  a9col  = c(NA, NA, NA, NA, NA, NA, "transitivity_A9", "assort_A9"))
+D <- D[!is.na(ARI_infomap) & !is.na(Spearman_sig) & !is.na(trans_diff)]
 
 nul <- melt(D[!pair %like% "^real"], id.vars = "pair", measure.vars = M$metric, variable.name = "metric")
 obs <- melt(D[pair == OB], id.vars = "pair", measure.vars = M$metric, variable.name = "metric")
@@ -65,13 +70,17 @@ thm <- theme_classic(base_family = FONT, base_size = 9) +
 ## ---------- A: standardised divergence ----------
 zt <- rbindlist(lapply(seq_len(nrow(M)), function(i) {
   m <- M[i]; v <- nul[metric == m$metric]$value; o <- obs[metric == m$metric]$value
-  s <- if (m$sim) -1 else 1
-  rbind(data.table(metric = m$metric, kind = "null", z = s * (v - mean(v)) / sd(v)),
-        data.table(metric = m$metric, kind = "obs",  z = s * (o - mean(v)) / sd(v)))
+  f <- switch(m$type, sim = function(z) -z, dist = function(z) z, diff = abs)
+  rbind(data.table(metric = m$metric, kind = "null", z = f((v - mean(v)) / sd(v))),
+        data.table(metric = m$metric, kind = "obs",  z = f((o - mean(v)) / sd(v))))
 }))
 zt[, lab := factor(M$short[match(metric, M$metric)], levels = rev(M$short))]
 pl <- merge(zt[kind == "obs"], T[, .(metric, p_empirical, p_floor)], by = "metric")
 pl[, ptxt := sprintf("P %s", mapply(fmtp, p_empirical, p_floor))]
+## P label just outside the null cloud of its row, so it never sits on the grey dots
+ext <- zt[, .(zhi = max(z), zlo = min(z)), by = metric]
+pl <- merge(pl, ext, by = "metric")
+pl[, `:=`(xt = ifelse(z >= 0, zhi + 0.25, zlo - 0.25), hj = ifelse(z >= 0, 0, 1))]
 set.seed(7)
 zmax <- ceiling(max(abs(zt$z)) + 0.5)
 pA <- ggplot(zt[kind == "null"], aes(z, lab)) +
@@ -80,7 +89,7 @@ pA <- ggplot(zt[kind == "null"], aes(z, lab)) +
   geom_jitter(height = 0.13, width = 0, size = 1.2, colour = COL_NULL, alpha = 0.9, stroke = 0) +
   geom_segment(data = pl, aes(x = 0, xend = z, y = lab, yend = lab), colour = COL_OBS, linewidth = 0.55) +
   geom_point(data = pl, shape = 23, size = 3.1, fill = COL_OBS, colour = "white", stroke = 0.4) +
-  geom_text(data = pl, aes(label = ptxt, hjust = ifelse(z > 0, -0.22, 1.22)), size = 2.6,
+  geom_text(data = pl, aes(x = xt, label = ptxt, hjust = hj), size = 2.6,
             family = FONT, colour = "grey15", fontface = "italic") +
   annotate("text", x = zmax, y = Inf, label = "A7 and A9 more different than chance →",
            hjust = 1, vjust = 1.3, size = 2.45, family = FONT, colour = "grey30") +
@@ -104,22 +113,29 @@ mk <- function(i) {
   m <- M[i]; v <- nul[metric == m$metric]$value; o <- obs[metric == m$metric]$value
   t <- T[metric == m$metric]
   rng <- range(c(v, o)); pad <- 0.08 * diff(rng)
-  sd_ <- stack_dots(v); ymax <- max(10, max(sd_$y) + 3)
-  dpct <- 100 * (o - mean(v)) / mean(v)
-  sub <- sprintf("%s\nP %s,  z = %s,  %s%.0f%% vs null mean",
-                 ifelse(m$sim, "Lower = more different", "Higher = more different"),
-                 fmtp(t$p_empirical, t$p_floor), sub("-", "−", sprintf("%.1f", t$z)),
-                 ifelse(dpct > 0, "+", "−"), abs(dpct))
+  ## diamond and labels sit above the tallest stack, so they never cover the dots
+  sd_ <- stack_dots(v); top <- max(sd_$y); ymax <- top + 6; yo <- top + 2; ym <- top + 4.2
+  zs <- sub("-", "\u2212", sprintf("%.1f", t$z))
+  if (m$type == "diff") {
+    r7 <- D[pair == OB][[m$a7col]]; r9 <- D[pair == OB][[m$a9col]]
+    sub <- sprintf("Two-sided (A7 = %.3f, A9 = %.3f)\nP %s,  z = %s,  null mean %s",
+                   r7, r9, fmtp(t$p_empirical, t$p_floor), zs, sub("-", "\u2212", sprintf("%.3f", mean(v))))
+  } else {
+    dpct <- 100 * (o - mean(v)) / mean(v)
+    sub <- sprintf("%s\nP %s,  z = %s,  %s%.0f%% vs null mean",
+                   ifelse(m$type == "sim", "Lower = more different", "Higher = more different"),
+                   fmtp(t$p_empirical, t$p_floor), zs, ifelse(dpct > 0, "+", "\u2212"), abs(dpct))
+  }
   left <- o < mean(v)
   ggplot(sd_, aes(x, y)) +
-    annotate("segment", x = mean(v), xend = mean(v), y = 0.3, yend = ymax * 0.8, linewidth = 0.3,
+    annotate("segment", x = mean(v), xend = mean(v), y = 0.3, yend = ym, linewidth = 0.3,
              linetype = "22", colour = "grey40") +
-    annotate("text", x = mean(v), y = ymax * 0.8, label = "null mean", size = 2.3, family = FONT,
+    annotate("text", x = mean(v), y = ym, label = "null mean", size = 2.3, family = FONT,
              colour = "grey35", vjust = -0.4) +
     geom_point(shape = 21, size = 1.9, fill = COL_NULL, colour = COL_NULL_D, stroke = 0.3) +
-    annotate("segment", x = o, xend = o, y = 0.3, yend = ymax * 0.62, colour = COL_OBS, linewidth = 0.7) +
-    annotate("point", x = o, y = ymax * 0.62, shape = 23, size = 3.1, fill = COL_OBS, colour = "white", stroke = 0.4) +
-    annotate("text", x = o, y = ymax * 0.62, label = "  A7 vs A9  ", hjust = ifelse(left, 0, 1),
+    annotate("segment", x = o, xend = o, y = 0.3, yend = yo, colour = COL_OBS, linewidth = 0.7) +
+    annotate("point", x = o, y = yo, shape = 23, size = 3.1, fill = COL_OBS, colour = "white", stroke = 0.4) +
+    annotate("text", x = o, y = yo, label = "  A7 vs A9  ", hjust = ifelse(left, 0, 1),
              size = 2.6, family = FONT, colour = COL_OBS, fontface = "bold") +
     scale_x_continuous(limits = c(rng[1] - pad, rng[2] + pad), breaks = scales::pretty_breaks(4)) +
     scale_y_continuous(limits = c(0, ymax), breaks = NULL, expand = c(0, 0)) +
@@ -147,8 +163,9 @@ cap <- sprintf(paste(
   "Null: the 267 tumours are split at random into 65 and 202 within FIGO stage × histology strata, so every pseudo pair has the size",
   "and clinical composition of the real pair and only clade identity is shuffled. Two-sided empirical P = (1 + #null pairs with |null − c| ≥ |observed − c|)",
   "/ (B + 1), c = mean of the B + 1 values; floor 1/(B + 1) = %.3f. z = (observed − null mean) / null SD; in A the sign is set so that positive means more",
-  "different than chance for every metric. F: degree Spearman restricted to the union of the A7 and A9 malignant signatures",
-  "(%d genes; DEGs A7 vs A9 that are also deregulated against normal tissue)."),
+  "different than chance (for the two A7 \u2212 A9 differences, |z|: distance from the null in either direction). F: degree Spearman restricted to the union of the A7 and A9 malignant signatures",
+  "(%d genes; DEGs A7 vs A9 that are also deregulated against normal tissue). H, I: global transitivity and degree assortativity,",
+  "A7 network minus A9 network."),
   ifelse(VER == "matched", "edge-matched as in the main analysis (giant component, equal edge count)", "full consolidated edge sets"),
   1 / (B + 1), D$n_sig[1])
 cap <- paste(strwrap(cap, width = 140), collapse = "\n")
@@ -158,8 +175,8 @@ capg <- ggplot() + annotate("text", x = 0, y = 1, label = cap, hjust = 0, vjust 
 
 ## panel A is wrapped so its long y labels do not push the B-E grid to the right
 fig <- wrap_elements(full = pA) / leg / wrap_plots(pBE, ncol = 2) / capg +
-  plot_layout(heights = c(1.05, 0.06, 2.55, 0.33))
+  plot_layout(heights = c(1.3, 0.06, 3.4, 0.5))
 f <- file.path(W, sprintf("Figure_label_permutation_%s_B%d", VER, B))
-ggsave(paste0(f, ".pdf"), fig, width = 7.2, height = 10.9, device = cairo_pdf)
-ggsave(paste0(f, ".png"), fig, width = 7.2, height = 10.9, dpi = 600, bg = "white")
+ggsave(paste0(f, ".pdf"), fig, width = 7.2, height = 13.6, device = cairo_pdf)
+ggsave(paste0(f, ".png"), fig, width = 7.2, height = 13.6, dpi = 600, bg = "white")
 cat(f, "\n")
